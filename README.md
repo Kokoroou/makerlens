@@ -8,6 +8,17 @@
 | `/assets/` | MakerLens Assets — extract images and audio (MV, MZ, XP, VX, VX Ace) | [Kokoroou/rpgmaker-assets-viewer](https://github.com/Kokoroou/rpgmaker-assets-viewer) |
 | `/events/` | MakerLens Events — event flow graph (MV, MZ) | [Kokoroou/rpgmaker-events-viewer](https://github.com/Kokoroou/rpgmaker-events-viewer) |
 
+## Direction
+
+MakerLens is a **free community toolkit for reading RPG Maker games**: no ads, no account. What the family offers is trust and one brand: no install, no upload, the whole game with one drag and drop, read-only.
+
+| Tool | Main job | Audience |
+|---|---|---|
+| Assets | See, filter and save a game's images and music | Modders and translators with permission; creators recovering their own work |
+| Events | Understand how a game works: ending and route conditions, branches, switches | Guide and wiki writers, players and speedrunners; translators and developers as secondary |
+
+Events lives under the MakerLens name because it shares the audience and the gesture with Assets. Each tool's `docs/ROADMAP.md` lists what comes next. Out of scope for every tool: editing, repackaging or redistributing games, uploads, paid features.
+
 This repo holds the landing page and builds/deploys the whole site to one Cloudflare Worker (static assets).
 
 ## Local preview
