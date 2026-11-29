@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- browser UI colour = --bg of tokens.css (light / dark); js/theme-init.js follows the shown theme -->
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)">
+<!-- Same-origin only, plus the GoatCounter pixel (js: /assets/js/analytics.js). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://makerlens.goatcounter.com; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Quyền riêng tư — Thống kê ẩn danh, không tải lên | MakerLens</title>
+<meta name="description" content="File của bạn không bao giờ rời khỏi máy. Bộ đếm ẩn danh và form phản hồi tùy chọn làm gì, và ai host MakerLens Assets, MakerLens Events.">
+<link rel="canonical" href="https://makerlens.kokoroou.com/privacy/vi/"> <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -- a canonical URL, not a fetched resource -->
+<link rel="alternate" hreflang="en" href="https://makerlens.kokoroou.com/privacy.html"> <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -- a link to a page, not a fetched resource -->
+<link rel="alternate" hreflang="vi" href="https://makerlens.kokoroou.com/privacy/vi/"> <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -- a link to a page, not a fetched resource -->
+<link rel="alternate" hreflang="x-default" href="https://makerlens.kokoroou.com/privacy.html"> <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -- a link to a page, not a fetched resource -->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MakerLens">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://makerlens.kokoroou.com/privacy/vi/">
+<meta property="og:title" content="Quyền riêng tư — Thống kê ẩn danh, không tải lên | MakerLens">
+<meta property="og:description" content="File của bạn không bao giờ rời khỏi máy. Bộ đếm ẩn danh và form phản hồi tùy chọn làm gì, và ai host MakerLens Assets, MakerLens Events.">
+<meta property="og:image" content="https://makerlens.kokoroou.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quyền riêng tư MakerLens: file không bao giờ rời khỏi máy bạn">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Quyền riêng tư — Thống kê ẩn danh, không tải lên | MakerLens">
+<meta name="twitter:description" content="File của bạn không bao giờ rời khỏi máy. Bộ đếm ẩn danh và form phản hồi tùy chọn làm gì, và ai host MakerLens Assets, MakerLens Events.">
+<meta name="twitter:image" content="https://makerlens.kokoroou.com/og-image.png">
+<meta name="twitter:image:alt" content="Quyền riêng tư MakerLens: file không bao giờ rời khỏi máy bạn">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://makerlens.kokoroou.com/privacy/vi/#webpage",
+  "url": "https://makerlens.kokoroou.com/privacy/vi/",
+  "name": "MakerLens Quyền riêng tư",
+  "description": "File của bạn không bao giờ rời khỏi máy. Bộ đếm ẩn danh và form phản hồi tùy chọn làm gì, và ai host MakerLens Assets, MakerLens Events.",
+  "inLanguage": "vi",
+  "isPartOf": {
+    "@id": "https://makerlens.kokoroou.com/#website"
+  }
+}
+</script>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/css/landing.css">
+<script src="/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua, tới nội dung chính</a>
+<svg class="sprites" width="0" height="0" aria-hidden="true" focusable="false">
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-device" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="i-count" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="/" translate="no" aria-label="Trang chủ MakerLens"><svg class="mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect class="lp" x="7" y="7" width="2" height="2"/><rect class="lp" x="9" y="9" width="2" height="2"/><rect class="lp" x="11" y="7" width="2" height="2"/></svg><span>Maker<b>Lens</b></span></a>
+  <nav aria-label="Main"><a href="/assets/">Assets</a><a href="/events/">Events</a><a href="/privacy/vi/" aria-current="page">Riêng tư</a><a href="/legal/vi/">Pháp lý</a></nav>
+  <button class="theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Giao diện tối" title="Giao diện tối"><svg class="i-sun" width="20" height="20" aria-hidden="true"><use href="#i-sun"/></svg><svg class="i-moon" width="20" height="20" aria-hidden="true"><use href="#i-moon"/></svg></button>
+</div></header>
+
+<main id="main">
+<section class="page-head"><div class="wrap">
+  <div>
+    <span class="kicker">Quyền riêng tư</span>
+    <h1 class="rise">File của bạn không bao giờ rời khỏi máy</h1>
+    <p class="lede rise">MakerLens Assets và MakerLens Events đọc và giải mã game ngay trong trình duyệt của bạn. Không file, tên thư mục hay khóa nào được gửi đi, và trình duyệt bảo đảm điều đó bằng Content-Security-Policy. Sau khi trang tải xong, công cụ chạy được cả khi không có mạng.</p>
+  </div>
+  <aside class="sum" aria-label="Tóm tắt">
+    <div class="sum-top"><svg class="stamp" viewBox="0 0 200 200" role="img" aria-labelledby="st-t"><title id="st-t">Con dấu: ở lại đây, 0 byte được tải lên</title>
+<circle class="st-r" cx="100" cy="100" r="94" stroke-width="6"/><circle class="st-r" cx="100" cy="100" r="78" stroke-width="2.5" stroke-dasharray="3 5"/>
+<circle class="st-r" cx="94" cy="62" r="21" stroke-width="7"/><path class="st-r" d="M110 78l23 23" stroke-width="9" stroke-linecap="round"/>
+<text class="st-t" x="100" y="128" text-anchor="middle">Ở LẠI ĐÂY</text><text class="st-t2" x="100" y="148" text-anchor="middle">0 byte tải lên</text></svg>
+    <p class="sum-h">Tóm tắt</p></div>
+    <ul>
+      <li><a href="#files"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-device"/></svg><span><b>File ở trên máy bạn</b> Không có gì được tải lên.</span></a></li>
+      <li><a href="#analytics"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-count"/></svg><span><b>Đếm ẩn danh</b> Không cookie, không lưu IP.</span></a></li>
+      <li><a href="#feedback"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-chat"/></svg><span><b>Phản hồi là tùy chọn</b> Chỉ gửi khi bạn bấm.</span></a></li>
+      <li><a href="#hosting"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-server"/></svg><span><b>Hosting và liên hệ</b> Không ghi log truy cập.</span></a></li>
+    </ul>
+  </aside>
+</div></section>
+<div class="wrap doc">
+  <aside class="toc" aria-label="Trong trang này"><p>Trong trang này</p><ul><li><a href="#files">File của bạn</a></li><li><a href="#analytics">Đếm ẩn danh</a></li><li><a href="#feedback">Phản hồi</a></li><li><a href="#hosting">Hosting, liên hệ</a></li></ul></aside>
+  <div class="doc-body legal">
+<section id="files"><h2>File của bạn</h2>
+<ul>
+<li><strong>Không có gì được tải lên.</strong> File chỉ được đọc ngay trên máy bạn.</li>
+<li>Khi bạn chọn thư mục, Chrome có thể ghi “tải lên” (upload). Đó là cách Chrome gọi việc cho một trang quyền đọc thư mục.</li>
+<li><strong>Game link</strong> được tạo từ game phát hành bằng <a href="https://github.com/Kokoroou/rpgmaker-web-toolkit" rel="noopener">rpgmaker-web-toolkit</a>. Khóa nằm sau dấu <code>#</code>, phần mà trình duyệt không bao giờ gửi lên máy chủ.</li>
+<li>Trình duyệt chỉ gửi khóa tới trang của chính game đó. File đi thẳng từ đó vào trình duyệt của bạn, không qua MakerLens.</li>
+<li>Nút chuyển Assets | Events chuyển thư mục đang mở sang công cụ kia ngay trong trình duyệt. Không có gì được gửi đi.</li>
+<li>Các công cụ chỉ đọc. Game của bạn không bao giờ bị sửa.</li>
+<li>Giao diện, cách bố trí bạn chọn và việc bạn đã trả lời thẻ phản hồi hay chưa được lưu trong bộ nhớ của trình duyệt, trên máy bạn.</li>
+</ul></section>
+<section id="analytics"><h2>Đếm lượt dùng ẩn danh</h2>
+<p>Mỗi lần tải một trang của MakerLens gửi một yêu cầu tới <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>, công cụ không dùng cookie, không tạo hồ sơ người dùng và không theo dõi bạn qua các trang web khác. Một vài hành động cũng được đếm, chỉ bằng tên cố định, tối đa một lần mỗi lần tải trang.</p>
+<div class="two">
+<div class="card-x yes"><h3>Được đếm</h3><ul class="ic-list">
+<li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg><span>Đường dẫn của trang</span></li>
+<li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg><span>Trang bạn đến từ đó và tham số chiến dịch nếu có, như <code>utm_source</code></span></li>
+<li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg><span>Cách mở game (thư mục, archive hay game link) và có mở được không</span></li>
+<li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg><span>Dòng engine, như VX&nbsp;Ace, MV hay MZ</span></li>
+<li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg><span>Tính năng đã dùng: trình xem ảnh, bộ lọc, sơ đồ luồng hay trình phát cảnh</span></li>
+<li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg><span>Thẻ phản hồi, và việc chuyển giữa Assets và Events</span></li>
+</ul></div>
+<div class="card-x no"><h3>Không bao giờ thu</h3><ul class="ic-list">
+<li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-x"/></svg><span>Những gì bạn mở, tìm hay gõ</span></li>
+<li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-x"/></svg><span>Cookie hay mã định danh</span></li>
+<li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-x"/></svg><span>Địa chỉ IP của bạn (không được lưu)</span></li>
+</ul></div></div>
+<ul>
+<li>Không gửi gì khi trình duyệt bật Do Not Track hoặc Global Privacy Control, hay khi dùng bản chạy trên máy.</li>
+<li>Nếu bộ đếm bị chặn, các công cụ vẫn chạy như bình thường.</li>
+</ul></section>
+<section id="feedback"><h2>Phản hồi (tùy chọn)</h2>
+<p>Không có gì được gửi trừ khi bạn bấm một ngôi sao hoặc bấm Gửi.</p>
+<div class="two">
+<div class="card-x yes"><h3>Một phản hồi gồm</h3><ul class="ic-list">
+<li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg><span>Số sao</span></li>
+<li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg><span>Nhận xét bạn gõ</span></li>
+<li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg><span>Ngôn ngữ của trình duyệt</span></li>
+<li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg><span>Khoảng số game bạn đã mở</span></li>
+<li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg><span>Chỉ với báo lỗi: trình duyệt và hệ điều hành (bạn có thể bỏ đi)</span></li>
+</ul></div>
+<div class="card-x no"><h3>Không bao giờ kèm</h3><ul class="ic-list">
+<li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-x"/></svg><span>Tên file hay thư mục</span></li>
+<li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-x"/></svg><span>Tên game</span></li>
+<li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-x"/></svg><span>Khóa giải mã</span></li>
+</ul></div></div>
+<ul>
+<li>Phản hồi được lưu trên Cloudflare D1, máy chủ đặt ngoài Việt Nam, kèm ngày gửi nhưng không kèm địa chỉ IP hay mã định danh. Phản hồi được giữ đến khi bị xóa.</li>
+<li><strong>Vui lòng không nhập thông tin cá nhân vào ô nhận xét.</strong></li>
+<li>Muốn xóa phản hồi đã gửi, gửi email tới <a href="mailto:contact+makerlens@kokoroou.com">contact+makerlens@kokoroou.com</a> với ngày gửi và nội dung phản hồi.</li>
+<li>Muốn được trả lời, hãy dùng <a href="https://github.com/Kokoroou/makerlens/issues" rel="noopener">GitHub Issues</a>.</li>
+</ul></section>
+<section id="hosting"><h2>Hosting và liên hệ</h2>
+<ul>
+<li>Như mọi trang web, các trang được phân phối qua một nhà cung cấp hosting (Cloudflare). Nhà cung cấp thấy địa chỉ IP của bạn để phân phối trang, theo chính sách riêng của họ.</li>
+<li>Log truy cập của MakerLens đang tắt.</li>
+<li>MakerLens là dự án mã nguồn mở cá nhân của Trương&nbsp;Tuấn&nbsp;Anh (<a href="https://github.com/Kokoroou" rel="noopener">Kokoroou</a>).</li>
+<li>Mã nguồn, gồm cả những gì được gửi nêu trên, công khai trên GitHub (<a href="https://github.com/Kokoroou/rpgmaker-assets-viewer" rel="noopener">Assets</a>, <a href="https://github.com/Kokoroou/rpgmaker-events-viewer" rel="noopener">Events</a>).</li>
+<li>Liên hệ (chỉ nhận thư, chúng tôi không trả lời qua email): <a href="mailto:contact+makerlens@kokoroou.com">contact+makerlens@kokoroou.com</a>. Muốn trao đổi, vui lòng dùng <a href="https://github.com/Kokoroou/makerlens/issues" rel="noopener">GitHub Issues</a>.</li>
+<li>Nếu chính sách thay đổi, chúng tôi sẽ cập nhật trang này trước khi thay đổi có hiệu lực.</li>
+</ul>
+<p class="doc-meta">Trang này áp dụng cho cả hai công cụ MakerLens. Hiệu lực từ 29/11/2026.</p></section>
+  </div>
+</div>
+<section class="closing" aria-labelledby="close-h"><div class="wrap">
+  <h2 id="close-h">Chọn một thư mục. Xem bên trong có gì.</h2>
+  <p>Hai công cụ, một nút chuyển giữa chúng. Không có gì được tải lên.</p>
+  <div class="cta"><a class="btn btn-p" href="/assets/">Mở Assets</a><a class="btn btn-s" href="/events/">Mở Events</a></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/" translate="no"><svg class="mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect class="lp" x="7" y="7" width="2" height="2"/><rect class="lp" x="9" y="9" width="2" height="2"/><rect class="lp" x="11" y="7" width="2" height="2"/></svg><span>Maker<b>Lens</b></span></a>
+  <p>Công cụ miễn phí để xem bên trong game RPG Maker, ngay trên trình duyệt. Dự án mã nguồn mở cá nhân của Trương&nbsp;Tuấn&nbsp;Anh. File không bao giờ rời khỏi máy bạn.</p>
+  <p class="foot-lang">Ngôn ngữ: <a href="/privacy.html" hreflang="en" lang="en">English</a> · <a href="/privacy/vi/" aria-current="page">Tiếng Việt</a></p></div>
+  <nav aria-label="Công cụ"><h2>Công cụ</h2><ul><li><a href="/assets/">MakerLens Assets</a></li><li><a href="/events/">MakerLens Events</a></li><li><a href="/assets/faq.html">Assets FAQ (tiếng Anh)</a></li><li><a href="/events/faq.html">Events FAQ (tiếng Anh)</a></li></ul></nav>
+  <nav aria-label="Thông tin"><h2>Thông tin</h2><ul><li><a href="/privacy/vi/">Quyền riêng tư</a></li><li><a href="/terms/vi/">Điều khoản</a></li><li><a href="/copyright/vi/">Bản quyền</a></li><li><a href="/legal/vi/">Pháp lý</a></li><li><a href="https://github.com/Kokoroou/makerlens/discussions" rel="noopener">Cộng đồng</a></li><li><a href="https://github.com/Kokoroou/makerlens" rel="noopener">GitHub</a></li></ul></nav>
+</div></footer>
+
+<script src="/assets/js/site.js"></script>
+<script src="/assets/js/analytics.js"></script>
+</body>
+</html>
