@@ -25,6 +25,9 @@ Not for editing, repackaging or redistributing games.
 
 - Privacy (one page for both tools: files never leave the device; what the anonymous counter and the optional feedback form do): https://makerlens.kokoroou.com/privacy.html
 - Legal (intended use, user responsibility, takedown requests): https://makerlens.kokoroou.com/legal.html
+- Terms of use (free, as is, no account): https://makerlens.kokoroou.com/terms.html
+- Copyright (how to report an infringement; reviewed within 72 hours): https://makerlens.kokoroou.com/copyright.html
+- Vietnamese versions of these pages: https://makerlens.kokoroou.com/vi/privacy.html, /vi/terms.html, /vi/copyright.html, /vi/legal.html
 
 ## Source
 

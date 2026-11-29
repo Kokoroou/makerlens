@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- The one sitemap for the whole hostname: landing page, Privacy, Legal, MakerLens Assets
+<!-- The one sitemap for the whole hostname: landing page, Privacy, Terms, Copyright, Legal (English
+     and /vi/), MakerLens Assets
      and MakerLens Events. Search engines only read the sitemap of the root
      domain, so the tools do not ship their own. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -31,10 +32,34 @@
   </url>
   <url>
     <loc>https://makerlens.kokoroou.com/privacy.html</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://makerlens.kokoroou.com/legal.html</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://makerlens.kokoroou.com/terms.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://makerlens.kokoroou.com/copyright.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://makerlens.kokoroou.com/vi/privacy.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://makerlens.kokoroou.com/vi/terms.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://makerlens.kokoroou.com/vi/copyright.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://makerlens.kokoroou.com/vi/legal.html</loc>
+    <lastmod>2026-11-29</lastmod>
   </url>
 </urlset>

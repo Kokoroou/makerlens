@@ -11,6 +11,9 @@
 <title>Privacy — Anonymous Stats, No Uploads | MakerLens</title>
 <meta name="description" content="Your files never leave your device. What the anonymous counter and the optional feedback form do, and who hosts MakerLens Assets and MakerLens Events.">
 <link rel="canonical" href="https://makerlens.kokoroou.com/privacy.html"> <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -- a canonical URL, not a fetched resource -->
+<link rel="alternate" hreflang="en" href="https://makerlens.kokoroou.com/privacy.html"> <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -- a link to a page, not a fetched resource -->
+<link rel="alternate" hreflang="vi" href="https://makerlens.kokoroou.com/vi/privacy.html"> <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -- a link to a page, not a fetched resource -->
+<link rel="alternate" hreflang="x-default" href="https://makerlens.kokoroou.com/privacy.html"> <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -- a link to a page, not a fetched resource -->
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -71,6 +74,7 @@
     <span class="kicker">Privacy</span>
     <h1 class="rise">Your files never leave your device</h1>
     <p class="lede rise">MakerLens Assets and MakerLens Events read and decrypt your game in your browser. No file, folder name or key is sent anywhere, and your browser enforces it with a Content-Security-Policy. Once the page has loaded it works offline.</p>
+    <p class="lang-alt rise"><a href="/vi/privacy.html" hreflang="vi" lang="vi">Đọc bằng tiếng Việt</a></p>
   </div>
   <aside class="sum" aria-label="Summary">
     <div class="sum-top"><svg class="stamp" viewBox="0 0 200 200" role="img" aria-labelledby="st-t"><title id="st-t">Stamp: stays here, 0 bytes uploaded</title>
@@ -100,7 +104,7 @@
 <li>Your theme, layout choices and whether you answered the feedback card stay in your browser’s local storage, on your device.</li>
 </ul></section>
 <section id="analytics"><h2>Anonymous usage count</h2>
-<p>Each page load on the MakerLens site sends one request to <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>. A few actions are also counted by name only, at most once per page load.</p>
+<p>Each page load on the MakerLens site sends one request to <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>, which uses no cookies, builds no user profile and does not follow you across other websites. A few actions are also counted by name only, at most once per page load.</p>
 <div class="two">
 <div class="card-x yes"><h3>Counted</h3><ul class="ic-list">
 <li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg><span>The page path</span></li>
@@ -135,19 +139,21 @@
 <li><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-x"/></svg><span>Keys</span></li>
 </ul></div></div>
 <ul>
-<li>The message is stored with its date but no IP address or identifier. It is kept until deleted.</li>
+<li>The message is stored on Cloudflare D1, with servers outside Vietnam, with its date but no IP address or identifier. It is kept until deleted.</li>
 <li><strong>Please don’t put personal information in a comment.</strong></li>
-<li>To get a reply or have a comment removed, <a href="https://github.com/Kokoroou/rpgmaker-assets-viewer/issues" rel="noopener">open a GitHub issue</a>.</li>
+<li>To have your feedback deleted, email <a href="mailto:contact+makerlens@kokoroou.com">contact+makerlens@kokoroou.com</a> with the date you sent it and its text.</li>
+<li>To get a reply, use <a href="https://github.com/Kokoroou/makerlens/issues" rel="noopener">GitHub Issues</a>.</li>
 </ul></section>
 <section id="hosting"><h2>Hosting and contact</h2>
 <ul>
-<li>Like any website, the pages are delivered by a hosting provider. It sees your IP address to deliver them, under its own privacy policy.</li>
+<li>Like any website, the pages are delivered by a hosting provider (Cloudflare). It sees your IP address to deliver them, under its own privacy policy.</li>
 <li>Request logs for MakerLens are off.</li>
 <li>MakerLens is a personal open-source project by Trương&nbsp;Tuấn&nbsp;Anh (<a href="https://github.com/Kokoroou" rel="noopener">Kokoroou</a>).</li>
 <li>The code, including what is sent above, is public on GitHub (<a href="https://github.com/Kokoroou/rpgmaker-assets-viewer" rel="noopener">Assets</a>, <a href="https://github.com/Kokoroou/rpgmaker-events-viewer" rel="noopener">Events</a>).</li>
-<li>For a privacy question or request, open an issue there.</li>
+<li>Contact (receive only, we do not reply by email): <a href="mailto:contact+makerlens@kokoroou.com">contact+makerlens@kokoroou.com</a>. For two-way contact, please use <a href="https://github.com/Kokoroou/makerlens/issues" rel="noopener">GitHub Issues</a>.</li>
+<li>If this policy changes, we will update this page before the change takes effect.</li>
 </ul>
-<p class="doc-meta">This page covers both MakerLens tools. Last updated: 24 November 2026.</p></section>
+<p class="doc-meta">This page covers both MakerLens tools. Effective 29 November 2026.</p></section>
   </div>
 </div>
 <section class="closing" aria-labelledby="close-h"><div class="wrap">
@@ -160,7 +166,7 @@
   <div class="foot-brand"><a class="brand" href="/" translate="no"><svg class="mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect class="lp" x="7" y="7" width="2" height="2"/><rect class="lp" x="9" y="9" width="2" height="2"/><rect class="lp" x="11" y="7" width="2" height="2"/></svg><span>Maker<b>Lens</b></span></a>
   <p>Free tools to look inside RPG Maker games, right in your browser. A personal open-source project by Trương&nbsp;Tuấn&nbsp;Anh. Files never leave your device.</p></div>
   <nav aria-label="Tools"><h2>Tools</h2><ul><li><a href="/assets/">MakerLens Assets</a></li><li><a href="/events/">MakerLens Events</a></li><li><a href="/assets/faq.html">Assets FAQ</a></li><li><a href="/events/faq.html">Events FAQ</a></li></ul></nav>
-  <nav aria-label="About"><h2>About</h2><ul><li><a href="/privacy.html">Privacy</a></li><li><a href="/legal.html">Legal</a></li><li><a href="https://github.com/Kokoroou/makerlens/discussions" rel="noopener">Community</a></li><li><a href="https://github.com/Kokoroou/makerlens" rel="noopener">GitHub</a></li></ul></nav>
+  <nav aria-label="About"><h2>About</h2><ul><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/copyright.html">Copyright</a></li><li><a href="/legal.html">Legal</a></li><li><a href="https://github.com/Kokoroou/makerlens/discussions" rel="noopener">Community</a></li><li><a href="https://github.com/Kokoroou/makerlens" rel="noopener">GitHub</a></li></ul></nav>
 </div></footer>
 
 <script src="/assets/js/site.js"></script>

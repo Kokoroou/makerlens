@@ -12,8 +12,8 @@
 //      og:image / twitter:image / JSON-LD image on this host resolves to a file;
 //   7. the IndexNow key file (<32 hex>.txt, see scripts/indexnow.mjs) is served at the root;
 //   8. page basics of the pages in site/: exactly one <h1>, a title in the family format
-//      ('... | MakerLens', og:title/twitter:title equal to it), the Privacy and Legal pages
-//      with their anchors, the /assets/privacy.html -> /privacy.html redirect in _redirects,
+//      ('... | MakerLens', og:title/twitter:title equal to it), the Privacy, Terms, Copyright and Legal
+//      pages with their anchors, each with a /vi/ twin (same anchors, hreflang both ways), the /assets/privacy.html -> /privacy.html redirect in _redirects,
 //      and every sitemap URL on this host resolves to a file in _site/.
 // The tools' own pages are checked in their repos.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -120,11 +120,23 @@ for (const page of own) {
     if (m && m[1] !== title) fail(page, `${p} differs from <title>`);
   }
 }
-const REQUIRED = { 'privacy.html': ['files', 'analytics', 'feedback', 'hosting'], 'legal.html': ['does', 'use', 'not', 'you', 'rights', 'takedown'] };
-for (const [page, ids] of Object.entries(REQUIRED)) {
-  if (!existsSync(join(out, page))) { fail('_site', `missing ${page}`); continue; }
-  const html = readFileSync(join(out, page), 'utf8');
-  for (const id of ids) if (!html.includes(`id="${id}"`)) fail(page, `missing anchor #${id}`);
+const REQUIRED = {
+  'privacy.html': ['files', 'analytics', 'feedback', 'hosting'],
+  'legal.html': ['does', 'use', 'not', 'you', 'rights', 'takedown'],
+  'terms.html': ['accept', 'prohibited', 'as-is', 'changes', 'law'],
+  'copyright.html': ['report', 'review', 'tools'],
+};
+for (const [en, ids] of Object.entries(REQUIRED)) {
+  for (const page of [en, 'vi/' + en]) {
+    if (!existsSync(join(out, page))) { fail('_site', `missing ${page}`); continue; }
+    const html = readFileSync(join(out, page), 'utf8');
+    for (const id of ids) if (!html.includes(`id="${id}"`)) fail(page, `missing anchor #${id}`);
+    for (const [lang, p] of [['en', en], ['vi', 'vi/' + en]]) {
+      if (!html.includes(`hreflang="${lang}" href="${ORIGIN}${p}"`)) fail(page, `missing hreflang="${lang}" link to /${p}`);
+    }
+    const want = page.startsWith('vi/') ? 'vi' : 'en';
+    if (!html.includes(`<html lang="${want}">`)) fail(page, `<html lang> must be ${want}`);
+  }
 }
 if (!existsSync(join(out, '_redirects')) || !/^\/assets\/privacy\.html\s+\/privacy\.html\s+301\s*$/m.test(readFileSync(join(out, '_redirects'), 'utf8'))) {
   fail('_site', '_redirects must send /assets/privacy.html to /privacy.html (301): Privacy has one home');
