@@ -27,7 +27,7 @@ Not for editing, repackaging or redistributing games.
 - Legal (intended use, user responsibility, takedown requests): https://makerlens.kokoroou.com/legal.html
 - Terms of use (free, as is, no account): https://makerlens.kokoroou.com/terms.html
 - Copyright (how to report an infringement; reviewed within 72 hours): https://makerlens.kokoroou.com/copyright.html
-- Vietnamese versions of these pages: https://makerlens.kokoroou.com/vi/privacy.html, /vi/terms.html, /vi/copyright.html, /vi/legal.html
+- Vietnamese versions of these pages: https://makerlens.kokoroou.com/privacy/vi/, /terms/vi/, /copyright/vi/, /legal/vi/
 
 ## Source
 

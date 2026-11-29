@@ -30,7 +30,7 @@ test('Privacy keeps the anchors the tools link to, Legal links both repositories
 
 test('page titles follow the family format', () => {
   for (const f of ['index.html', 'privacy.html', 'legal.html', 'terms.html', 'copyright.html', '404.html',
-    'vi/privacy.html', 'vi/legal.html', 'vi/terms.html', 'vi/copyright.html']) {
+    'privacy/vi/index.html', 'legal/vi/index.html', 'terms/vi/index.html', 'copyright/vi/index.html']) {
     const t = read(f).match(/<title>([^<]*)<\/title>/)[1];
     assert.match(t, / \| MakerLens$/, f);
     assert.ok(t.length <= 65, `${f}: ${t.length} characters`);
@@ -40,11 +40,26 @@ test('page titles follow the family format', () => {
 
 const LEGAL_PAGES = ['privacy.html', 'terms.html', 'copyright.html', 'legal.html'];
 
-test('every legal page has a Vietnamese twin in /vi/, both listed in the sitemap', () => {
+const viOf = f => f.replace(/\.html$/, '/vi/');
+
+test('every legal page has a Vietnamese twin at <page>/vi/ (suffix, no /vi/ prefix), both listed in the sitemap', () => {
   const xml = read('sitemap.xml');
+  assert.ok(!existsSync(join(site, 'vi')), 'no /vi/ prefix folder');
   for (const f of LEGAL_PAGES) {
-    assert.ok(existsSync(join(site, 'vi', f)), `vi/${f}`);
-    for (const p of [f, 'vi/' + f]) assert.ok(xml.includes(`<loc>https://makerlens.kokoroou.com/${p}</loc>`), p);
+    assert.ok(existsSync(join(site, viOf(f), 'index.html')), viOf(f));
+    for (const p of [f, viOf(f)]) assert.ok(xml.includes(`<loc>https://makerlens.kokoroou.com/${p}</loc>`), p);
+  }
+});
+
+test('the language links sit in the footer, one per language, the current one marked', () => {
+  for (const f of LEGAL_PAGES) {
+    for (const [page, cur] of [[f, '/' + f], [viOf(f) + 'index.html', '/' + viOf(f)]]) {
+      const html = read(page);
+      assert.ok(!html.includes('lang-alt'), `${page}: no language banner at the top`);
+      const line = html.split('<footer')[1].match(/<p class="foot-lang">.*?<\/p>/)[0];
+      for (const u of ['/' + f, '/' + viOf(f)]) assert.ok(line.includes(`href="${u}"`), `${page} → ${u}`);
+      assert.ok(line.includes(`href="${cur}" aria-current="page"`), `${page}: current language marked`);
+    }
   }
 });
 
@@ -54,13 +69,13 @@ test('every page footer links Privacy, Terms and Copyright', () => {
     for (const p of ['/privacy.html', '/terms.html', '/copyright.html']) assert.ok(foot.includes(`href="${p}"`), `${f} → ${p}`);
   }
   for (const f of LEGAL_PAGES) {
-    const foot = read('vi/' + f).split('<footer')[1];
-    for (const p of ['/vi/privacy.html', '/vi/terms.html', '/vi/copyright.html']) assert.ok(foot.includes(`href="${p}"`), `vi/${f} → ${p}`);
+    const foot = read(viOf(f) + 'index.html').split('<footer')[1];
+    for (const p of ['/privacy/vi/', '/terms/vi/', '/copyright/vi/']) assert.ok(foot.includes(`href="${p}"`), `${viOf(f)} → ${p}`);
   }
 });
 
 test('the contact address is receive-only and points to GitHub Issues for replies', () => {
-  for (const f of ['privacy.html', 'terms.html', 'copyright.html', 'vi/privacy.html', 'vi/terms.html', 'vi/copyright.html']) {
+  for (const f of ['privacy.html', 'terms.html', 'copyright.html', 'privacy/vi/index.html', 'terms/vi/index.html', 'copyright/vi/index.html']) {
     const html = read(f);
     assert.ok(html.includes('mailto:contact+makerlens@kokoroou.com'), f);
     assert.ok(html.includes('https://github.com/Kokoroou/makerlens/issues'), f);

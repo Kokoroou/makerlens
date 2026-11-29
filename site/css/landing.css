@@ -283,9 +283,10 @@ details.q .a li::marker { color: var(--a); }
 .page-head .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 56px; align-items: end; }
 .page-head h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1.06; letter-spacing: -.025em; }
 .page-head .lede { max-width: 38rem; }
-/* Link to the same page in the other language (English ↔ /vi/). Padded to a 44px target. */
-.lang-alt { margin-top: 8px; font: 400 14px/1.4 var(--mono); }
-.lang-alt a { display: inline-block; padding: 12px 0; color: var(--a); }
+/* Footer line linking the same page in each language (English ↔ …/vi/); the current one is plain text-coloured. Links padded to a 44px target. */
+.foot-brand .foot-lang { margin-top: 4px; font: 400 14px/1.4 var(--mono); }
+.foot-lang a { display: inline-flex; min-height: 44px; align-items: center; }
+.foot-lang a[aria-current] { text-decoration: none; color: var(--on-night-2); }
 .page-head .stamp-row { justify-content: flex-end; }
 .spec { font: 400 14px/1.5 var(--mono); border: 2px solid var(--t); box-shadow: 6px 6px 0 var(--shadow); border-radius: var(--r); padding: 16px 20px; background: var(--s1); color: var(--t2); }
 .spec dl { margin: 0; }
@@ -578,8 +579,8 @@ details.q .a li::marker { color: var(--a); }
   .top nav a[href$="/legal.html"]:not([aria-current]) { display: none; }
   .top nav:has(a[href$="/legal.html"][aria-current]) a[href$="/privacy.html"] { display: none; }
 }
-/* The Vietnamese labels (/vi/) are longer: the same rule applies up to 400px */
+/* The Vietnamese labels (…/vi/) are longer: the same rule applies up to 400px */
 @media (max-width: 400px) {
-  :root[lang="vi"] .top nav a[href$="/legal.html"]:not([aria-current]) { display: none; }
-  :root[lang="vi"] .top nav:has(a[href$="/legal.html"][aria-current]) a[href$="/privacy.html"] { display: none; }
+  :root[lang="vi"] .top nav a[href="/legal/vi/"]:not([aria-current]) { display: none; }
+  :root[lang="vi"] .top nav:has(a[href="/legal/vi/"][aria-current]) a[href="/privacy/vi/"] { display: none; }
 }
