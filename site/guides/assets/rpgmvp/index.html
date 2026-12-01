@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- browser UI colour = --bg of tokens.css (light / dark); js/theme-init.js follows the shown theme -->
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)">
+<!-- Same-origin only, plus the GoatCounter pixel (js: /assets/js/analytics.js). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://makerlens.goatcounter.com; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>RPG Maker Image Viewer — Open .rpgmvp &amp; .png_ Files | MakerLens</title>
+<meta name="description" content="View the .rpgmvp, .png_ and .ogg_ files of an RPG Maker MV or MZ game in your browser. The key comes from the game’s System.json; nothing is uploaded.">
+<link rel="canonical" href="https://makerlens.kokoroou.com/guides/assets/rpgmvp/"> <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -- a canonical URL, not a fetched resource -->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MakerLens">
+<meta property="og:url" content="https://makerlens.kokoroou.com/guides/assets/rpgmvp/">
+<meta property="og:title" content="RPG Maker Image Viewer — Open .rpgmvp &amp; .png_ Files | MakerLens">
+<meta property="og:description" content="View the .rpgmvp, .png_ and .ogg_ files of an RPG Maker MV or MZ game in your browser. The key comes from the game’s System.json; nothing is uploaded.">
+<meta property="og:image" content="https://makerlens.kokoroou.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MakerLens Assets — view RPG Maker images and audio in your browser">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RPG Maker Image Viewer — Open .rpgmvp &amp; .png_ Files | MakerLens">
+<meta name="twitter:description" content="View the .rpgmvp, .png_ and .ogg_ files of an RPG Maker MV or MZ game in your browser. The key comes from the game’s System.json; nothing is uploaded.">
+<meta name="twitter:image" content="https://makerlens.kokoroou.com/assets/og-image.png">
+<meta name="twitter:image:alt" content="MakerLens Assets — view RPG Maker images and audio in your browser">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://makerlens.kokoroou.com/guides/assets/rpgmvp/#webpage",
+      "url": "https://makerlens.kokoroou.com/guides/assets/rpgmvp/",
+      "name": "RPG Maker Image Viewer — Open .rpgmvp & .png_ Files",
+      "description": "View the .rpgmvp, .png_ and .ogg_ files of an RPG Maker MV or MZ game in your browser. The key comes from the game’s System.json; nothing is uploaded.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://makerlens.kokoroou.com/#website"
+      },
+      "about": {
+        "@id": "https://makerlens.kokoroou.com/assets/#app"
+      },
+      "breadcrumb": {
+        "@id": "https://makerlens.kokoroou.com/guides/assets/rpgmvp/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://makerlens.kokoroou.com/guides/assets/rpgmvp/#howto"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://makerlens.kokoroou.com/guides/assets/rpgmvp/#howto",
+      "name": "View .rpgmvp and .png_ images in your browser",
+      "description": "View the .rpgmvp, .png_ and .ogg_ files of an RPG Maker MV or MZ game in your browser. The key comes from the game’s System.json; nothing is uploaded.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://makerlens.kokoroou.com/#website"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://makerlens.kokoroou.com/guides/assets/rpgmvp/#webpage"
+      },
+      "author": {
+        "@id": "https://makerlens.kokoroou.com/#author"
+      },
+      "tool": [
+        {
+          "@id": "https://makerlens.kokoroou.com/assets/#app"
+        }
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Find the game’s root folder",
+          "text": "It is the folder next to Game.exe. In an MV game it contains www/; in an MZ game, data/ and img/. Pick this folder, not img/ or data/ on their own.",
+          "url": "https://makerlens.kokoroou.com/guides/assets/rpgmvp/#step-1"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Open it in MakerLens Assets",
+          "text": "Open MakerLens Assets and press Select Game Folder, or drop the folder anywhere on the page. In Chrome and Edge the browser asks to let the site view the files.",
+          "url": "https://makerlens.kokoroou.com/guides/assets/rpgmvp/#step-2"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Let it read the key",
+          "text": "The key is read from data/System.json and the pictures folder opens first. In Chrome and Edge the other folders keep being listed in the background.",
+          "url": "https://makerlens.kokoroou.com/guides/assets/rpgmvp/#step-3"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Browse the images and audio",
+          "text": "Pick a folder in the sidebar and click a thumbnail to see it full size, or a sound to play it. Character sheets play their walk cycle.",
+          "url": "https://makerlens.kokoroou.com/guides/assets/rpgmvp/#step-4"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Narrow the grid",
+          "text": "Use Filter for a size or a length (presets such as 48×48 tiles or 576×288 face sheets), and Unique only in the Duplicates row to set aside identical copies.",
+          "url": "https://makerlens.kokoroou.com/guides/assets/rpgmvp/#step-5"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://makerlens.kokoroou.com/guides/assets/rpgmvp/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "MakerLens",
+          "item": "https://makerlens.kokoroou.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://makerlens.kokoroou.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": ".rpgmvp & .png_ images",
+          "item": "https://makerlens.kokoroou.com/guides/assets/rpgmvp/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/css/landing.css">
+<script src="/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<svg class="sprites" width="0" height="0" aria-hidden="true" focusable="false">
+<symbol id="s-hero" viewBox="0 0 12 14"><rect class="pk" x="4" y="0" width="4" height="1"/><rect class="pk" x="3" y="1" width="1" height="1"/><rect class="ph" x="4" y="1" width="4" height="1"/><rect class="pk" x="8" y="1" width="1" height="1"/><rect class="pk" x="2" y="2" width="1" height="1"/><rect class="ph" x="3" y="2" width="6" height="1"/><rect class="pk" x="9" y="2" width="1" height="1"/><rect class="pk" x="2" y="3" width="1" height="1"/><rect class="ph" x="3" y="3" width="1" height="1"/><rect class="ps" x="4" y="3" width="4" height="1"/><rect class="ph" x="8" y="3" width="1" height="1"/><rect class="pk" x="9" y="3" width="1" height="1"/><rect class="pk" x="2" y="4" width="1" height="1"/><rect class="ps" x="3" y="4" width="1" height="1"/><rect class="pk" x="4" y="4" width="1" height="1"/><rect class="ps" x="5" y="4" width="2" height="1"/><rect class="pk" x="7" y="4" width="1" height="1"/><rect class="ps" x="8" y="4" width="1" height="1"/><rect class="pk" x="9" y="4" width="1" height="1"/><rect class="pk" x="2" y="5" width="1" height="1"/><rect class="ps" x="3" y="5" width="6" height="1"/><rect class="pk" x="9" y="5" width="1" height="1"/><rect class="pk" x="3" y="6" width="1" height="1"/><rect class="ps" x="4" y="6" width="4" height="1"/><rect class="pk" x="8" y="6" width="1" height="1"/><rect class="pk" x="2" y="7" width="1" height="1"/><rect class="pc" x="3" y="7" width="6" height="1"/><rect class="pk" x="9" y="7" width="1" height="1"/><rect class="pk" x="1" y="8" width="1" height="1"/><rect class="pc" x="2" y="8" width="8" height="1"/><rect class="pk" x="10" y="8" width="1" height="1"/><rect class="pk" x="1" y="9" width="1" height="1"/><rect class="ps" x="2" y="9" width="1" height="1"/><rect class="pc" x="3" y="9" width="2" height="1"/><rect class="pw" x="5" y="9" width="2" height="1"/><rect class="pc" x="7" y="9" width="2" height="1"/><rect class="ps" x="9" y="9" width="1" height="1"/><rect class="pk" x="10" y="9" width="1" height="1"/><rect class="pk" x="2" y="10" width="1" height="1"/><rect class="pc" x="3" y="10" width="6" height="1"/><rect class="pk" x="9" y="10" width="1" height="1"/><rect class="pk" x="2" y="11" width="1" height="1"/><rect class="pb" x="3" y="11" width="2" height="1"/><rect class="pk" x="5" y="11" width="2" height="1"/><rect class="pb" x="7" y="11" width="2" height="1"/><rect class="pk" x="9" y="11" width="1" height="1"/><rect class="pk" x="2" y="12" width="1" height="1"/><rect class="pb" x="3" y="12" width="2" height="1"/><rect class="pb" x="7" y="12" width="2" height="1"/><rect class="pk" x="9" y="12" width="1" height="1"/><rect class="pk" x="2" y="13" width="3" height="1"/><rect class="pk" x="7" y="13" width="3" height="1"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="/" translate="no" aria-label="MakerLens home"><svg class="mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect class="lp" x="7" y="7" width="2" height="2"/><rect class="lp" x="9" y="9" width="2" height="2"/><rect class="lp" x="11" y="7" width="2" height="2"/></svg><span>Maker<b>Lens</b></span></a>
+  <nav aria-label="Main"><a href="/assets/">Assets</a><a href="/events/">Events</a><a href="/privacy.html">Privacy</a><a href="/legal.html">Legal</a></nav>
+  <button class="theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="i-sun" width="20" height="20" aria-hidden="true"><use href="#i-sun"/></svg><svg class="i-moon" width="20" height="20" aria-hidden="true"><use href="#i-moon"/></svg></button>
+</div></header>
+
+<main id="main">
+<section class="page-head guide-head"><div class="wrap">
+  <div>
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">MakerLens</a></li><li><a href="/guides/">Guides</a></li><li><a href="/guides/assets/rpgmvp/">.rpgmvp & .png_ images</a></li></ol></nav>
+    <span class="kicker">Guide · MakerLens Assets</span>
+    <h1 class="rise">View <code>.rpgmvp</code> and <code>.png_</code> images in your browser</h1>
+    <p class="lede rise">RPG Maker MV and MZ ship their pictures and sounds in an encrypted form. Open the game folder in MakerLens Assets and see them as images and audio again, with the key the game itself provides.</p>
+    <div class="cta rise"><a class="btn btn-p" href="/assets/">Open MakerLens Assets <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  </div>
+  <aside class="spec rise" aria-label="At a glance"><dl>
+    <dt>Engines</dt><dd>RPG Maker MV, MZ</dd>
+    <dt>Images</dt><dd><code>.rpgmvp</code> · <code>.png_</code></dd>
+    <dt>Audio</dt><dd><code>.rpgmvo</code> · <code>.rpgmvm</code> · <code>.ogg_</code> · <code>.m4a_</code></dd>
+    <dt>Key</dt><dd>From <code>data/System.json</code></dd>
+  </dl></aside>
+</div></section>
+<div class="wrap doc">
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#about">How it works</a></li><li><a href="#steps">Steps</a></li><li><a href="#loose">A few files</a></li><li><a href="#trouble">If it fails</a></li><li><a href="#who">Who it is for</a></li><li><a href="#private">Your files</a></li></ul></aside>
+  <div class="doc-body guide">
+<section id="about"><h2>How it works</h2>
+<p>An MV or MZ game does not keep its pictures as plain <code>.png</code> files. MV renames them <code>.rpgmvp</code> (audio: <code>.rpgmvo</code>, <code>.rpgmvm</code>), MZ adds an underscore: <code>.png_</code>, <code>.ogg_</code>, <code>.m4a_</code>. Each file starts with a 16-byte RPG Maker header, and its next 16 bytes are XOR-ed with a key.</p>
+<p>The key ships with the game, in plain text, as <code>encryptionKey</code> in <code>data/System.json</code>. MakerLens Assets reads it from there, reverses the XOR in your browser’s memory and shows the result. It never works a key out from the files themselves.</p>
+<figure class="g-fig"><svg class="fig" viewBox="0 0 320 432" role="img" aria-labelledby="gf-t gf-d">
+  <title id="gf-t">An encrypted .png_ file, its key, and the picture your browser shows</title>
+  <desc id="gf-d">Top: the first bytes of Actor1.png_; the first sixteen, in green, are the RPG Maker header. Middle: the key, read from data/System.json. Bottom: the same file shown as a pixel-art character.</desc>
+  <rect x="1" y="1" width="318" height="138" rx="10" class="plate"/>
+  <text x="16" y="28" class="g-lb">Actor1.png_</text><text x="304" y="28" text-anchor="end" class="g-lb">bytes</text>
+  <text x="16" y="56" class="g-hex on">52 50 47 4d 56 00 00 00</text><text x="16" y="78" class="g-hex on">00 03 01 00 00 00 00 00</text><text x="16" y="100" class="g-hex">a5 4d ca 18 25 30 bb 1d</text><text x="16" y="122" class="g-hex">6d 13 2c de d6 23 7b 2e</text>
+  <path d="M160 140v24" class="edge" marker-end="url(#ga)"/>
+  <rect x="24" y="168" width="272" height="48" rx="8" class="g-key"/>
+  <text x="40" y="190" class="g-lb">data/System.json</text><text x="40" y="208" class="g-kv">"encryptionKey": "…"</text>
+  <path d="M160 218v24" class="edge" marker-end="url(#ga)"/>
+  <rect x="1" y="246" width="318" height="184" rx="10" class="plate"/>
+  <rect x="98" y="258" width="124" height="138" class="g-chk"/>
+  <use href="#s-hero" x="112" y="264" width="96" height="112" shape-rendering="crispEdges"/>
+  <text x="160" y="418" text-anchor="middle" class="g-lb">shown in the tab, in memory</text>
+  <defs><marker id="ga" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M1 1l8 4-8 4z"/></marker>
+  <pattern id="gchk" width="16" height="16" patternUnits="userSpaceOnUse" x="98" y="258"><rect class="ck1" width="16" height="16"/><rect class="ck2" width="8" height="8"/><rect class="ck2" x="8" y="8" width="8" height="8"/></pattern></defs>
+</svg><figcaption>Illustration with a made-up file. <i>Green:</i> the 16-byte RPG Maker header.</figcaption></figure></section>
+<section id="steps"><h2>Steps</h2>
+<ol class="howto">
+<li id="step-1"><h3>Find the game’s root folder</h3><p>It is the folder next to <code>Game.exe</code>. In an MV game it contains <code>www/</code>; in an MZ game, <code>data/</code> and <code>img/</code>. Pick this folder, not <code>img/</code> or <code>data/</code> on their own.</p></li>
+<li id="step-2"><h3>Open it in MakerLens Assets</h3><p>Open <a href="/assets/">MakerLens Assets</a> and press <strong>Select Game Folder</strong>, or drop the folder anywhere on the page. In Chrome and Edge the browser asks to let the site <em>view</em> the files.</p></li>
+<li id="step-3"><h3>Let it read the key</h3><p>The key is read from <code>data/System.json</code> and the pictures folder opens first. In Chrome and Edge the other folders keep being listed in the background.</p></li>
+<li id="step-4"><h3>Browse the images and audio</h3><p>Pick a folder in the sidebar and click a thumbnail to see it full size, or a sound to play it. Character sheets play their walk cycle.</p></li>
+<li id="step-5"><h3>Narrow the grid</h3><p>Use <strong>Filter</strong> for a size or a length (presets such as 48×48 tiles or 576×288 face sheets), and <strong>Unique only</strong> in the Duplicates row to set aside identical copies.</p></li>
+</ol>
+<p class="links-row"><a class="link-arrow" href="/assets/">Open MakerLens Assets <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p></section>
+<section id="loose"><h2>Only a few files, not the whole game?</h2>
+<p>Use <strong>View another way → Individual files</strong> on the start screen. Pick the files together with the game’s <code>data/System.json</code>, or enter the key when asked: for example the key of your own project. MakerLens only uses a key that comes from the game or from you, and keeps it in memory only.</p></section>
+<section id="trouble"><h2>If it does not open</h2>
+<ul>
+<li><strong>“No images or audio found”</strong>: you picked a subfolder such as <code>data/</code> or <code>js/</code>. The message names it; select the folder above it.</li>
+<li><strong>Thumbnails stay blank</strong>: the key was not found, usually because <code>img/</code> was picked alone. Select the root folder, or enter the key with <strong>Enter key</strong>.</li>
+<li><strong>A <code>.png_</code> that is really WebP</strong>: some games do this. Files are typed by their bytes, so they still show.</li>
+<li><strong>On a phone</strong>: some phone browsers cannot select a folder. A desktop browser (Chrome, Edge, Firefox) works best.</li>
+</ul></section>
+<section id="who"><h2>Who this is for</h2>
+<p>This guide is for people who have the right to look inside the game:</p>
+<ul>
+<li><strong>developers and artists</strong> getting back their own work from a released build;</li>
+<li><strong>modders and translators</strong> working with the rights holder’s permission;</li>
+<li><strong>researchers</strong> studying the file formats;</li>
+<li><strong>guide and wiki writers</strong> checking what a game contains.</li>
+</ul>
+<p>It is not for taking assets out of games you do not own or have no permission to use, and viewing a file grants no right to reuse it. Read the <a href="/legal.html">Legal notice</a> before you start.</p></section>
+<section id="private"><h2>Your files stay on your device</h2>
+<p>Your browser reads the files with the File API and decodes them in memory, on your device. Nothing is uploaded and nothing is written back to the game. The only data the page sends is an anonymous count of page views and of a few actions by name, never what you open: see the <a href="/privacy.html#files">privacy page</a>.</p></section>
+<section id="related" aria-labelledby="related-h"><h2 id="related-h">Read next</h2>
+<p class="links-row"><a class="link-arrow" href="/assets/faq.html">Assets FAQ: where the key is, which folder to pick <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="link-arrow" href="/guides/events/dialogue/">Events &amp; dialogue guide <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="link-arrow" href="/guides/">All guides <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p></section>
+  </div>
+</div>
+<section class="closing" aria-labelledby="close-h"><div class="wrap">
+  <h2 id="close-h">Pick a folder. See what is inside.</h2>
+  <p>Two tools, one switch between them. Nothing is uploaded.</p>
+  <div class="cta"><a class="btn btn-p" href="/assets/">Open Assets</a><a class="btn btn-s" href="/events/">Open Events</a></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/" translate="no"><svg class="mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect class="lp" x="7" y="7" width="2" height="2"/><rect class="lp" x="9" y="9" width="2" height="2"/><rect class="lp" x="11" y="7" width="2" height="2"/></svg><span>Maker<b>Lens</b></span></a>
+  <p>Free tools to look inside RPG Maker games, right in your browser. A personal open-source project by Trương&nbsp;Tuấn&nbsp;Anh. Files never leave your device.</p></div>
+  <nav aria-label="Tools"><h2>Tools</h2><ul><li><a href="/assets/">MakerLens Assets</a></li><li><a href="/events/">MakerLens Events</a></li><li><a href="/assets/faq.html">Assets FAQ</a></li><li><a href="/events/faq.html">Events FAQ</a></li><li><a href="/guides/">Guides</a></li></ul></nav>
+  <nav aria-label="About"><h2>About</h2><ul><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/copyright.html">Copyright</a></li><li><a href="/legal.html">Legal</a></li><li><a href="https://github.com/Kokoroou/makerlens/discussions" rel="noopener">Community</a></li><li><a href="https://github.com/Kokoroou/makerlens" rel="noopener">GitHub</a></li></ul></nav>
+</div></footer>
+
+<script src="/assets/js/site.js"></script>
+<script src="/assets/js/analytics.js"></script>
+</body>
+</html>

@@ -1,3 +1,8 @@
 # Privacy has one home for both tools: /privacy.html (the #files #analytics #feedback #hosting anchors are kept;
 # a fragment in the old link is carried over by the browser because Location has none).
 /assets/privacy.html /privacy.html 301
+# /guides/<tool>/ has no page of its own: its guides are listed on /guides/ (both spellings, with and without the slash).
+/guides/assets/ /guides/ 301
+/guides/assets /guides/ 301
+/guides/events/ /guides/ 301
+/guides/events /guides/ 301
