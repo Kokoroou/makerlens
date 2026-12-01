@@ -28,12 +28,40 @@ test('Privacy keeps the anchors the tools link to, Legal links both repositories
   assert.ok(legal.includes('github.com/Kokoroou/rpgmaker-events-viewer'));
 });
 
+const GUIDES = ['/guides/assets/rpgmvp/', '/guides/assets/rgss3a/', '/guides/assets/2000-2003/', '/guides/events/dialogue/', '/guides/events/endings/'];
+
+test('guides: /guides/<tool>/<topic>/, in the sitemap, llms.txt and on /guides/, linked from the home page', () => {
+  const xml = read('sitemap.xml'), llms = read('llms.txt'), hub = read('guides/index.html'), home = read('index.html');
+  assert.ok(xml.includes('<loc>https://makerlens.kokoroou.com/guides/</loc>'));
+  assert.ok(home.includes('href="/guides/"'));
+  for (const g of GUIDES) {
+    assert.match(g, /^\/guides\/(assets|events)\/[a-z0-9]+(-[a-z0-9]+)?\/$/, g);
+    assert.ok(existsSync(join(site, g, 'index.html')), g);
+    assert.ok(xml.includes(`<loc>https://makerlens.kokoroou.com${g}</loc>`), `sitemap: ${g}`);
+    assert.ok(llms.includes(`https://makerlens.kokoroou.com${g}`), `llms.txt: ${g}`);
+    assert.ok(hub.includes(`href="${g}"`), `/guides/: ${g}`);
+    assert.ok(home.includes(`href="${g}"`), `home: ${g}`);
+  }
+  for (const t of ['assets', 'events']) assert.match(read('_redirects'), new RegExp(`^/guides/${t}/ /guides/ 301$`, 'm'));
+});
+
+test('guides never say a key is worked out from the files, and lead with viewing', () => {
+  for (const g of GUIDES) {
+    const html = read(g.slice(1) + 'index.html');
+    const title = html.match(/<title>([^<]*)<\/title>/)[1];
+    assert.doesNotMatch(title, /extract/i, `${g}: title`);
+    assert.doesNotMatch(html, /\b(recover|guess|brute|crack)\w*\b[^.]{0,40}\bkey/i, `${g}: key wording`);
+  }
+});
+
 test('page titles follow the family format', () => {
   for (const f of ['index.html', 'privacy.html', 'legal.html', 'terms.html', 'copyright.html', '404.html',
-    'privacy/vi/index.html', 'legal/vi/index.html', 'terms/vi/index.html', 'copyright/vi/index.html']) {
+    'privacy/vi/index.html', 'legal/vi/index.html', 'terms/vi/index.html', 'copyright/vi/index.html',
+    'guides/index.html', ...GUIDES.map(g => g.slice(1) + 'index.html')]) {
     const t = read(f).match(/<title>([^<]*)<\/title>/)[1];
     assert.match(t, / \| MakerLens$/, f);
-    assert.ok(t.length <= 65, `${f}: ${t.length} characters`);
+    const shown = t.replace(/&amp;/g, '&');
+    assert.ok(shown.length <= 65, `${f}: ${shown.length} characters`);
   }
   assert.ok(existsSync(join(site, 'js', 'theme-init.js')));
 });
