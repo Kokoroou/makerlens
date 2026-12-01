@@ -169,7 +169,7 @@
   <div class="doc-body guide">
 <section id="about"><h2>How it works</h2>
 <p>Each engine has its own archive name: <code>Game.rgssad</code> for XP, <code>Game.rgss2a</code> for VX and <code>Game.rgss3a</code> for VX Ace. Inside are the game’s <code>Graphics/</code>, <code>Audio/</code> and <code>Data/</code> folders.</p>
-<p>The archive is obfuscated, but its key is stored in the archive itself: a fixed key for the older format, and a key in the header of <code>.rgss3a</code>. MakerLens Assets reads the archive once, then decodes each file in memory when you look at it. You do not need to enter anything.</p>
+<p>The archive is obfuscated, and its key is embedded in the archive itself, not distributed separately. MakerLens Assets reads the archive once, then decodes each file in memory when you look at it. You do not need to enter anything.</p>
 <figure class="g-fig"><svg class="fig" viewBox="0 0 320 440" role="img" aria-labelledby="gf-t gf-d">
   <title id="gf-t">A Game.rgss3a archive opened as folders</title>
   <desc id="gf-d">Top: the first bytes of Game.rgss3a; in green, the RGSSAD signature and version 3. Below, the folders found inside: Graphics with Characters, Faces and Pictures, Audio with BGM and SE, and Data, which MakerLens Events reads.</desc>

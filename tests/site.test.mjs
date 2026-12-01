@@ -51,6 +51,7 @@ test('guides never say a key is worked out from the files, and lead with viewing
     const title = html.match(/<title>([^<]*)<\/title>/)[1];
     assert.doesNotMatch(title, /extract/i, `${g}: title`);
     assert.doesNotMatch(html, /\b(recover|guess|brute|crack)\w*\b[^.]{0,40}\bkey/i, `${g}: key wording`);
+    assert.doesNotMatch(html, /fixed key|universal key|master key|without (?:a|the) key|deadcafe|checked against/i, `${g}: key wording`);
   }
 });
 
