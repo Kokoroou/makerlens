@@ -11,7 +11,7 @@
     "deploy": "wrangler deploy && wrangler deploy -c wrangler.redirect.jsonc"
   },
   "devDependencies": {
-    "wrangler": "4.153.0"
+    "wrangler": "4.163.0"
   },
   "engines": {
     "node": ">=20"
