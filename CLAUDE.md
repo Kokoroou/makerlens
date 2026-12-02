@@ -45,7 +45,7 @@ npm run dev   # wrangler dev on http://localhost:8787/
 ## CI/CD
 
 - `.github/workflows/ci.yml` — agent-toolkit quality gate; builds from the tools' `main` and runs `npm run check` and `npm test` (+ Gitleaks, Semgrep).
-- `.github/workflows/deploy.yml` — on push to `main`, `repository_dispatch: tool-updated` (sent by each tool repo's `notify-makerlens.yml`) or by hand with optional tool refs: runs both tool repos' own checks, `npm test`, builds, checks, `wrangler deploy` (makerlens-site), `wrangler deploy -c wrangler.redirect.jsonc` (the redirect), then `node scripts/indexnow.mjs` (continue-on-error: a failed ping never fails the deploy, so a new page reaches Bing as soon as it is in `site/sitemap.xml`). Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
+- `.github/workflows/deploy.yml` — on push to `main`, `repository_dispatch: tool-updated` (sent by each tool repo's `notify-makerlens.yml`) or by hand with optional tool refs: job `build` (no secrets) runs both tool repos' own checks, `npm test`, builds, checks and uploads `_site` as an artifact; job `deploy` (the only one with secrets, checks out this repo alone, `npm ci --ignore-scripts`, so no tool code ever runs next to the Cloudflare token) downloads it and runs `wrangler deploy` (makerlens-site), `wrangler deploy -c wrangler.redirect.jsonc` (the redirect), then `node scripts/indexnow.mjs` (continue-on-error: a failed ping never fails the deploy, so a new page reaches Bing as soon as it is in `site/sitemap.xml`). Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
 - `wrangler` is pinned exactly in `package.json` (4.153.0+: earlier versions pull a vulnerable undici) (Dependabot updates it with a cooldown).
 
 ## Rules
