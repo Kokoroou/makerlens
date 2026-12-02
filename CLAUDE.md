@@ -71,7 +71,7 @@ One format, so search results look like one family:
 ```
 
 - **Brand last, always `| MakerLens`** (never "MakerLens Events/Assets" as the suffix: the tool name is already in the topic or the entity graph). Inside the title use an em dash ` — ` between topic and qualifier, never `:`; no other separators.
-- **Topic first** and keyword-first: what people search ("RPG Maker Asset Extractor", "RPG Maker Event Viewer", "… FAQ"). The qualifier lists what is supported or what it does (engines, `.rpgmvp, .png_`, "2000 to MZ, All Versions").
+- **Topic first** and keyword-first: what people search ("RPG Maker Asset Viewer", "RPG Maker Event Viewer", "… FAQ"; keep "extract" out of titles and descriptions, the owner's legal decision). The qualifier lists what is supported or what it does (engines, `.rpgmvp, .png_`, "2000 to MZ, All Versions").
 - **About 60 characters** (hard max 65) so Google does not truncate; Title Case; `&` is written `&amp;` in HTML.
 - **`og:title` and `twitter:title` equal `<title>`** (set them together).
 - Secondary pages keep the tool's topic: `{Topic} FAQ — {Qualifier} | MakerLens`. Utility pages are short: `Privacy — … | MakerLens`, `Page Not Found | MakerLens`. Vietnamese pages (`…/vi/`) use sentence case in Vietnamese and the same `| MakerLens` suffix.
@@ -81,9 +81,9 @@ Current titles:
 
 | Page | Title |
 |---|---|
-| `/` | RPG Maker Tools Online — Extractor & Event Viewer \| MakerLens |
-| `/assets/` | RPG Maker Asset Extractor — 2000 to MZ, All Versions \| MakerLens |
-| `/assets/faq.html` | RPG Maker Extractor FAQ — .rpgmvp, .png_, .rgss3a \| MakerLens |
+| `/` | RPG Maker Tools Online — Asset & Event Viewer \| MakerLens |
+| `/assets/` | RPG Maker Asset Viewer — Images, Audio, Archives \| MakerLens |
+| `/assets/faq.html` | RPG Maker Asset Viewer FAQ — .rpgmvp, .rgss3a \| MakerLens |
 | `/privacy.html` (the old `/assets/privacy.html` redirects here) | Privacy — Anonymous Stats, No Uploads \| MakerLens |
 | `/legal.html` | Legal — Intended Use & Takedowns \| MakerLens |
 | `/terms.html` | Terms of Use — Free, As Is, No Account Needed \| MakerLens |
@@ -92,7 +92,7 @@ Current titles:
 | `/terms/vi/` | Điều khoản sử dụng — Miễn phí, nguyên trạng \| MakerLens |
 | `/copyright/vi/` | Bản quyền — Báo cáo vi phạm \| MakerLens |
 | `/legal/vi/` | Pháp lý — Mục đích sử dụng và yêu cầu gỡ bỏ \| MakerLens |
-| `/events/` | RPG Maker Event Viewer — 2000 to MZ, Graph & Scenes \| MakerLens |
+| `/events/` | RPG Maker Event Viewer — Flow Graph & Scenes \| MakerLens |
 | `/events/faq.html` | RPG Maker Event Viewer FAQ — Folders, Scenes, Saves \| MakerLens |
 | 404 | Page Not Found \| MakerLens |
 
