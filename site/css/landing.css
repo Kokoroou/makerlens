@@ -558,7 +558,7 @@ details.q .a li::marker { color: var(--a); }
     @keyframes pop { from { opacity: 0; transform: scale(.7) rotate(-6deg); } to { opacity: 1; transform: rotate(-1.2deg); } }
     @keyframes from-left { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
     @keyframes from-right { from { opacity: 0; transform: translateX(48px) rotate(2deg); } to { opacity: 1; transform: none; } }
-    @keyframes wipe { from { opacity: .2; clip-path: inset(0 100% 0 0); transform: translateY(24px); } to { opacity: 1; clip-path: inset(-16px); transform: none; } }
+    @keyframes wipe { from { clip-path: inset(0 100% 0 0); transform: translateY(24px); } to { clip-path: inset(-16px); transform: none; } }
   }
 }
 
