@@ -14,7 +14,9 @@
 //   8. page basics of the pages in site/: exactly one <h1>, a title in the family format
 //      ('... | MakerLens', og:title/twitter:title equal to it), the Privacy, Terms, Copyright and Legal
 //      pages with their anchors, each with a Vietnamese twin at <page>/vi/ (QĐ-02: suffix /vi, never a /vi/ prefix; same anchors, hreflang both ways), the /assets/privacy.html -> /privacy.html redirect in _redirects,
-//      and every sitemap URL on this host resolves to a file in _site/.
+//      and every sitemap URL on this host resolves to a file in _site/;
+//   9. guides (site/guides/<tool>/<topic>/index.html): the URL format, a self canonical, JSON-LD that is
+//      part of /#website and points to a tool's @id, listed in the sitemap and on /guides/.
 // The tools' own pages are checked in their repos.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, posix, relative, resolve } from 'node:path';
@@ -114,7 +116,7 @@ for (const page of own) {
   if (h1 !== 1) fail(page, `expected exactly one <h1>, found ${h1}`);
   const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1];
   if (!title || !/ \| MakerLens$/.test(title)) fail(page, `title must end with ' | MakerLens' (got '${title}')`);
-  else if (title.length > 65) fail(page, `title is ${title.length} characters (max 65)`);
+  else if (decode(title).length > 65) fail(page, `title is ${decode(title).length} characters (max 65, as shown: &amp; counts as one)`);
   for (const p of ['og:title', 'twitter:title']) {
     const m = html.match(new RegExp(`<meta\\s+(?:property|name)="${p}"\\s+content="([^"]*)"`));
     if (m && m[1] !== title) fail(page, `${p} differs from <title>`);
@@ -149,6 +151,24 @@ for (const m of sitemap.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)) {
   if (!m[1].startsWith(ORIGIN)) continue;
   const path = m[1].slice(ORIGIN.length);
   if (!existsSync(join(out, path === '' || path.endsWith('/') ? path + 'index.html' : path))) fail('sitemap.xml', `${m[1]} is not in _site/`);
+}
+
+// 9. Guides: /guides/<tool>/<topic>/ (tool = the tool's own path, topic = 1-2 short lowercase words)
+const GUIDE = /^guides\/(assets|events)\/([a-z0-9]+(?:-[a-z0-9]+)?)\/index\.html$/;
+const hub = existsSync(join(out, 'guides/index.html')) ? readFileSync(join(out, 'guides/index.html'), 'utf8') : '';
+if (!hub) fail('_site', 'missing guides/index.html');
+for (const page of own.filter(p => p.startsWith('guides/') && p !== 'guides/index.html')) {
+  const m = page.match(GUIDE);
+  if (!m) { fail(page, 'a guide lives at guides/<assets|events>/<topic>/index.html (topic: 1-2 lowercase words, a-z0-9, one hyphen)'); continue; }
+  const path = page.replace(/index\.html$/, ''), url = ORIGIN + path;
+  const html = readFileSync(join(out, page), 'utf8');
+  if (!html.includes(`rel="canonical" href="${url}"`)) fail(page, 'canonical must point to the page itself');
+  const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(x => x[1]).join('\n');
+  if (!ld.includes(`"@id": "${ORIGIN}#website"`)) fail(page, 'JSON-LD must be isPartOf /#website');
+  if (!ld.includes(`"@id": "${ORIGIN}${m[1]}/#app"`)) fail(page, `JSON-LD must point to /${m[1]}/#app`);
+  if (!html.includes(`href="/${m[1]}/"`)) fail(page, `must link to its tool /${m[1]}/`);
+  if (!sitemap.includes(`<loc>${url}</loc>`)) fail('sitemap.xml', `missing ${url}`);
+  if (!hub.includes(`href="/${path}"`)) fail('guides/index.html', `missing a link to /${path}`);
 }
 
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }

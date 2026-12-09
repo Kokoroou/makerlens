@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- browser UI colour = --bg of tokens.css (light / dark); js/theme-init.js follows the shown theme -->
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)">
+<!-- Same-origin only, plus the GoatCounter pixel (js: /assets/js/analytics.js). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://makerlens.goatcounter.com; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>RGSS3A Viewer — Open VX Ace, VX &amp; XP Archives | MakerLens</title>
+<meta name="description" content="Open Game.rgss3a, .rgss2a and .rgssad archives of RPG Maker XP, VX and VX Ace in your browser and see the images and audio inside. Nothing is uploaded.">
+<link rel="canonical" href="https://makerlens.kokoroou.com/guides/assets/rgss3a/"> <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -- a canonical URL, not a fetched resource -->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MakerLens">
+<meta property="og:url" content="https://makerlens.kokoroou.com/guides/assets/rgss3a/">
+<meta property="og:title" content="RGSS3A Viewer — Open VX Ace, VX &amp; XP Archives | MakerLens">
+<meta property="og:description" content="Open Game.rgss3a, .rgss2a and .rgssad archives of RPG Maker XP, VX and VX Ace in your browser and see the images and audio inside. Nothing is uploaded.">
+<meta property="og:image" content="https://makerlens.kokoroou.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MakerLens Assets — view RPG Maker images and audio in your browser">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RGSS3A Viewer — Open VX Ace, VX &amp; XP Archives | MakerLens">
+<meta name="twitter:description" content="Open Game.rgss3a, .rgss2a and .rgssad archives of RPG Maker XP, VX and VX Ace in your browser and see the images and audio inside. Nothing is uploaded.">
+<meta name="twitter:image" content="https://makerlens.kokoroou.com/assets/og-image.png">
+<meta name="twitter:image:alt" content="MakerLens Assets — view RPG Maker images and audio in your browser">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://makerlens.kokoroou.com/guides/assets/rgss3a/#webpage",
+      "url": "https://makerlens.kokoroou.com/guides/assets/rgss3a/",
+      "name": "RGSS3A Viewer — Open VX Ace, VX & XP Archives",
+      "description": "Open Game.rgss3a, .rgss2a and .rgssad archives of RPG Maker XP, VX and VX Ace in your browser and see the images and audio inside. Nothing is uploaded.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://makerlens.kokoroou.com/#website"
+      },
+      "about": {
+        "@id": "https://makerlens.kokoroou.com/assets/#app"
+      },
+      "breadcrumb": {
+        "@id": "https://makerlens.kokoroou.com/guides/assets/rgss3a/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://makerlens.kokoroou.com/guides/assets/rgss3a/#howto"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://makerlens.kokoroou.com/guides/assets/rgss3a/#howto",
+      "name": "Open Game.rgss3a, .rgss2a and .rgssad archives",
+      "description": "Open Game.rgss3a, .rgss2a and .rgssad archives of RPG Maker XP, VX and VX Ace in your browser and see the images and audio inside. Nothing is uploaded.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://makerlens.kokoroou.com/#website"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://makerlens.kokoroou.com/guides/assets/rgss3a/#webpage"
+      },
+      "author": {
+        "@id": "https://makerlens.kokoroou.com/#author"
+      },
+      "tool": [
+        {
+          "@id": "https://makerlens.kokoroou.com/assets/#app"
+        }
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Find the archive",
+          "text": "Look next to Game.exe for Game.rgss3a (VX Ace), Game.rgss2a (VX) or Game.rgssad (XP).",
+          "url": "https://makerlens.kokoroou.com/guides/assets/rgss3a/#step-1"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Open it in MakerLens Assets",
+          "text": "Open MakerLens Assets. Press Select Game Folder and pick the game folder (the archive inside is found for you), or use View another way → Archive and pick the archive on its own. Dropping either on the page works too.",
+          "url": "https://makerlens.kokoroou.com/guides/assets/rgss3a/#step-2"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Wait for the table of contents",
+          "text": "The loader reads the archive and lists its files. A large archive takes a few seconds; Cancel keeps the game you had open before.",
+          "url": "https://makerlens.kokoroou.com/guides/assets/rgss3a/#step-3"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Browse the folders",
+          "text": "The sidebar shows the folders of the archive, such as Graphics/Pictures, Graphics/Characters and Audio/BGM. Click a file to see it or play it.",
+          "url": "https://makerlens.kokoroou.com/guides/assets/rgss3a/#step-4"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://makerlens.kokoroou.com/guides/assets/rgss3a/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "MakerLens",
+          "item": "https://makerlens.kokoroou.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://makerlens.kokoroou.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": ".rgss3a archives",
+          "item": "https://makerlens.kokoroou.com/guides/assets/rgss3a/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/css/landing.css">
+<script src="/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<svg class="sprites" width="0" height="0" aria-hidden="true" focusable="false">
+<symbol id="s-hero" viewBox="0 0 12 14"><rect class="pk" x="4" y="0" width="4" height="1"/><rect class="pk" x="3" y="1" width="1" height="1"/><rect class="ph" x="4" y="1" width="4" height="1"/><rect class="pk" x="8" y="1" width="1" height="1"/><rect class="pk" x="2" y="2" width="1" height="1"/><rect class="ph" x="3" y="2" width="6" height="1"/><rect class="pk" x="9" y="2" width="1" height="1"/><rect class="pk" x="2" y="3" width="1" height="1"/><rect class="ph" x="3" y="3" width="1" height="1"/><rect class="ps" x="4" y="3" width="4" height="1"/><rect class="ph" x="8" y="3" width="1" height="1"/><rect class="pk" x="9" y="3" width="1" height="1"/><rect class="pk" x="2" y="4" width="1" height="1"/><rect class="ps" x="3" y="4" width="1" height="1"/><rect class="pk" x="4" y="4" width="1" height="1"/><rect class="ps" x="5" y="4" width="2" height="1"/><rect class="pk" x="7" y="4" width="1" height="1"/><rect class="ps" x="8" y="4" width="1" height="1"/><rect class="pk" x="9" y="4" width="1" height="1"/><rect class="pk" x="2" y="5" width="1" height="1"/><rect class="ps" x="3" y="5" width="6" height="1"/><rect class="pk" x="9" y="5" width="1" height="1"/><rect class="pk" x="3" y="6" width="1" height="1"/><rect class="ps" x="4" y="6" width="4" height="1"/><rect class="pk" x="8" y="6" width="1" height="1"/><rect class="pk" x="2" y="7" width="1" height="1"/><rect class="pc" x="3" y="7" width="6" height="1"/><rect class="pk" x="9" y="7" width="1" height="1"/><rect class="pk" x="1" y="8" width="1" height="1"/><rect class="pc" x="2" y="8" width="8" height="1"/><rect class="pk" x="10" y="8" width="1" height="1"/><rect class="pk" x="1" y="9" width="1" height="1"/><rect class="ps" x="2" y="9" width="1" height="1"/><rect class="pc" x="3" y="9" width="2" height="1"/><rect class="pw" x="5" y="9" width="2" height="1"/><rect class="pc" x="7" y="9" width="2" height="1"/><rect class="ps" x="9" y="9" width="1" height="1"/><rect class="pk" x="10" y="9" width="1" height="1"/><rect class="pk" x="2" y="10" width="1" height="1"/><rect class="pc" x="3" y="10" width="6" height="1"/><rect class="pk" x="9" y="10" width="1" height="1"/><rect class="pk" x="2" y="11" width="1" height="1"/><rect class="pb" x="3" y="11" width="2" height="1"/><rect class="pk" x="5" y="11" width="2" height="1"/><rect class="pb" x="7" y="11" width="2" height="1"/><rect class="pk" x="9" y="11" width="1" height="1"/><rect class="pk" x="2" y="12" width="1" height="1"/><rect class="pb" x="3" y="12" width="2" height="1"/><rect class="pb" x="7" y="12" width="2" height="1"/><rect class="pk" x="9" y="12" width="1" height="1"/><rect class="pk" x="2" y="13" width="3" height="1"/><rect class="pk" x="7" y="13" width="3" height="1"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="/" translate="no" aria-label="MakerLens home"><svg class="mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect class="lp" x="7" y="7" width="2" height="2"/><rect class="lp" x="9" y="9" width="2" height="2"/><rect class="lp" x="11" y="7" width="2" height="2"/></svg><span>Maker<b>Lens</b></span></a>
+  <nav aria-label="Main"><a href="/assets/">Assets</a><a href="/events/">Events</a><a href="/privacy.html">Privacy</a><a href="/legal.html">Legal</a></nav>
+  <button class="theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="i-sun" width="20" height="20" aria-hidden="true"><use href="#i-sun"/></svg><svg class="i-moon" width="20" height="20" aria-hidden="true"><use href="#i-moon"/></svg></button>
+</div></header>
+
+<main id="main">
+<section class="page-head guide-head"><div class="wrap">
+  <div>
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">MakerLens</a></li><li><a href="/guides/">Guides</a></li><li><a href="/guides/assets/rgss3a/">.rgss3a archives</a></li></ol></nav>
+    <span class="kicker">Guide · MakerLens Assets</span>
+    <h1 class="rise">Open <code>Game.rgss3a</code>, <code>.rgss2a</code> and <code>.rgssad</code> archives</h1>
+    <p class="lede rise">A released RPG Maker XP, VX or VX Ace game often packs its graphics, audio and data into one archive next to Game.exe. MakerLens Assets opens it in your browser and shows the images and sounds inside as folders.</p>
+    <div class="cta rise"><a class="btn btn-p" href="/assets/">Open MakerLens Assets <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  </div>
+  <aside class="spec rise" aria-label="At a glance"><dl>
+    <dt>Engines</dt><dd>RPG Maker XP, VX, VX Ace</dd>
+    <dt>Archives</dt><dd><code>.rgssad</code> · <code>.rgss2a</code> · <code>.rgss3a</code></dd>
+    <dt>Key</dt><dd>Stored in the archive itself</dd>
+    <dt>Shows</dt><dd>Images and audio</dd>
+  </dl></aside>
+</div></section>
+<div class="wrap doc">
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#about">How it works</a></li><li><a href="#steps">Steps</a></li><li><a href="#inside">What you see</a></li><li><a href="#trouble">If it fails</a></li><li><a href="#who">Who it is for</a></li><li><a href="#private">Your files</a></li></ul></aside>
+  <div class="doc-body guide">
+<section id="about"><h2>How it works</h2>
+<p>Each engine has its own archive name: <code>Game.rgssad</code> for XP, <code>Game.rgss2a</code> for VX and <code>Game.rgss3a</code> for VX Ace. Inside are the game’s <code>Graphics/</code>, <code>Audio/</code> and <code>Data/</code> folders.</p>
+<p>The archive is obfuscated, and its key is embedded in the archive itself, not distributed separately. MakerLens Assets reads the archive once, then decodes each file in memory when you look at it. You do not need to enter anything.</p>
+<figure class="g-fig"><svg class="fig" viewBox="0 0 320 440" role="img" aria-labelledby="gf-t gf-d">
+  <title id="gf-t">A Game.rgss3a archive opened as folders</title>
+  <desc id="gf-d">Top: the first bytes of Game.rgss3a; in green, the RGSSAD signature and version 3. Below, the folders found inside: Graphics with Characters, Faces and Pictures, Audio with BGM and SE, and Data, which MakerLens Events reads.</desc>
+  <rect x="1" y="1" width="318" height="116" rx="10" class="plate"/>
+  <text x="16" y="28" class="g-lb">Game.rgss3a</text><text x="304" y="28" text-anchor="end" class="g-lb">VX Ace</text>
+  <text x="16" y="56" class="g-hex on">52 47 53 53 41 44 00 03</text><text x="16" y="78" class="g-hex">3c 9a 07 e1 5d 21 b4 6f</text><text x="16" y="100" class="g-hex">c8 70 13 4e a2 0b 96 d5</text>
+  <path d="M160 118v24" class="edge" marker-end="url(#ga)"/>
+  <rect x="1" y="146" width="318" height="292" rx="10" class="plate"/>
+  <text x="16" y="174" class="g-lb">Inside the archive</text>
+  <g class="g-tree">
+    <text x="16" y="206" class="g-f">Graphics/</text>
+    <text x="40" y="232">Characters/</text><text x="304" y="232" text-anchor="end">48</text>
+    <text x="40" y="258">Faces/</text><text x="304" y="258" text-anchor="end">12</text>
+    <rect x="30" y="268" width="282" height="28" rx="6" class="g-on"/>
+    <text x="40" y="288" class="g-f">Pictures/</text><text x="304" y="288" text-anchor="end" class="g-f">31</text>
+    <text x="16" y="324" class="g-f">Audio/</text>
+    <text x="40" y="350">BGM/</text><text x="304" y="350" text-anchor="end">22</text>
+    <text x="40" y="376">SE/</text><text x="304" y="376" text-anchor="end">64</text>
+    <text x="16" y="414" class="g-f">Data/</text><text x="304" y="414" text-anchor="end" class="g-nb">read by Events</text>
+  </g>
+  <defs><marker id="ga" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M1 1l8 4-8 4z"/></marker></defs>
+</svg><figcaption>Illustration with made-up folders. <i>Green:</i> the archive’s signature, “RGSSAD” and its version.</figcaption></figure></section>
+<section id="steps"><h2>Steps</h2>
+<ol class="howto">
+<li id="step-1"><h3>Find the archive</h3><p>Look next to <code>Game.exe</code> for <code>Game.rgss3a</code> (VX Ace), <code>Game.rgss2a</code> (VX) or <code>Game.rgssad</code> (XP).</p></li>
+<li id="step-2"><h3>Open it in MakerLens Assets</h3><p>Open <a href="/assets/">MakerLens Assets</a>. Press <strong>Select Game Folder</strong> and pick the game folder (the archive inside is found for you), or use <strong>View another way → Archive</strong> and pick the archive on its own. Dropping either on the page works too.</p></li>
+<li id="step-3"><h3>Wait for the table of contents</h3><p>The loader reads the archive and lists its files. A large archive takes a few seconds; <strong>Cancel</strong> keeps the game you had open before.</p></li>
+<li id="step-4"><h3>Browse the folders</h3><p>The sidebar shows the folders of the archive, such as <code>Graphics/Pictures</code>, <code>Graphics/Characters</code> and <code>Audio/BGM</code>. Click a file to see it or play it.</p></li>
+</ol>
+<p class="links-row"><a class="link-arrow" href="/assets/">Open MakerLens Assets <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p></section>
+<section id="inside"><h2>What you will and will not see</h2>
+<ul>
+<li><strong>Images and audio</strong> are shown, including <code>.png</code>, <code>.ogg</code>, <code>.wav</code> and <code>.mp3</code>.</li>
+<li><strong>MIDI music</strong> (<code>.mid</code>) is listed, but browsers cannot play it.</li>
+<li><strong>Scripts and maps</strong> in <code>Data/</code> are not shown in Assets. To read the maps and their dialogue, open the same archive in <a href="/events/">MakerLens Events</a>.</li>
+<li><strong>Graphics from the RPG Maker runtime (RTP)</strong> are installed with the engine, not packed in the game, so they are not in the archive.</li>
+</ul></section>
+<section id="trouble"><h2>If it does not open</h2>
+<ul>
+<li><strong>No archive next to Game.exe</strong>: the game may ship its folders unpacked. Select the game folder: plain <code>Graphics/</code> and <code>Audio/</code> folders open the same way.</li>
+<li><strong>The archive is very large</strong>: it is read into memory once. Close other heavy tabs on a small device.</li>
+</ul></section>
+<section id="who"><h2>Who this is for</h2>
+<p>This guide is for people who have the right to look inside the game:</p>
+<ul>
+<li><strong>developers and artists</strong> getting back their own work from a released build;</li>
+<li><strong>modders and translators</strong> working with the rights holder’s permission;</li>
+<li><strong>researchers</strong> studying the file formats;</li>
+<li><strong>guide and wiki writers</strong> checking what a game contains.</li>
+</ul>
+<p>It is not for taking assets out of games you do not own or have no permission to use, and viewing a file grants no right to reuse it. Read the <a href="/legal.html">Legal notice</a> before you start.</p></section>
+<section id="private"><h2>Your files stay on your device</h2>
+<p>Your browser reads the files with the File API and decodes them in memory, on your device. Nothing is uploaded and nothing is written back to the game. The only data the page sends is an anonymous count of page views and of a few actions by name, never what you open: see the <a href="/privacy.html#files">privacy page</a>.</p></section>
+<section id="related" aria-labelledby="related-h"><h2 id="related-h">Read next</h2>
+<p class="links-row"><a class="link-arrow" href="/assets/faq.html">Assets FAQ: archives, folders and supported versions <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="link-arrow" href="/guides/events/dialogue/">Events &amp; dialogue guide <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="link-arrow" href="/guides/">All guides <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p></section>
+  </div>
+</div>
+<section class="closing" aria-labelledby="close-h"><div class="wrap">
+  <h2 id="close-h">Pick a folder. See what is inside.</h2>
+  <p>Two tools, one switch between them. Nothing is uploaded.</p>
+  <div class="cta"><a class="btn btn-p" href="/assets/">Open Assets</a><a class="btn btn-s" href="/events/">Open Events</a></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/" translate="no"><svg class="mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect class="lp" x="7" y="7" width="2" height="2"/><rect class="lp" x="9" y="9" width="2" height="2"/><rect class="lp" x="11" y="7" width="2" height="2"/></svg><span>Maker<b>Lens</b></span></a>
+  <p>Free tools to look inside RPG Maker games, right in your browser. Files never leave your device.</p></div>
+  <nav aria-label="Tools"><h2>Tools</h2><ul><li><a href="/assets/">MakerLens Assets</a></li><li><a href="/events/">MakerLens Events</a></li><li><a href="/assets/faq.html">Assets FAQ</a></li><li><a href="/events/faq.html">Events FAQ</a></li><li><a href="/guides/">Guides</a></li></ul></nav>
+  <nav aria-label="About"><h2>About</h2><ul><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/copyright.html">Copyright</a></li><li><a href="/legal.html">Legal</a></li><li><a href="https://github.com/Kokoroou/makerlens/discussions" rel="noopener">Community</a></li><li><a href="https://github.com/Kokoroou/makerlens" rel="noopener">GitHub</a></li></ul></nav>
+</div></footer>
+
+<script src="/assets/js/site.js"></script>
+<script src="/assets/js/analytics.js"></script>
+</body>
+</html>
