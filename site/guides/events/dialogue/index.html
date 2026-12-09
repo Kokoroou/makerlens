@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- browser UI colour = --bg of tokens.css (light / dark); js/theme-init.js follows the shown theme -->
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)">
+<!-- Same-origin only, plus the GoatCounter pixel (js: /assets/js/analytics.js). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://makerlens.goatcounter.com; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Read RPG Maker Events &amp; Dialogue — No Editor Needed | MakerLens</title>
+<meta name="description" content="Read the dialogue, choices and conditions of any RPG Maker 2000 to MZ game as a flow graph in your browser, without the editor or a plugin. Read-only.">
+<link rel="canonical" href="https://makerlens.kokoroou.com/guides/events/dialogue/"> <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -- a canonical URL, not a fetched resource -->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MakerLens">
+<meta property="og:url" content="https://makerlens.kokoroou.com/guides/events/dialogue/">
+<meta property="og:title" content="Read RPG Maker Events &amp; Dialogue — No Editor Needed | MakerLens">
+<meta property="og:description" content="Read the dialogue, choices and conditions of any RPG Maker 2000 to MZ game as a flow graph in your browser, without the editor or a plugin. Read-only.">
+<meta property="og:image" content="https://makerlens.kokoroou.com/events/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MakerLens Events — RPG Maker events as a flow graph, in your browser">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Read RPG Maker Events &amp; Dialogue — No Editor Needed | MakerLens">
+<meta name="twitter:description" content="Read the dialogue, choices and conditions of any RPG Maker 2000 to MZ game as a flow graph in your browser, without the editor or a plugin. Read-only.">
+<meta name="twitter:image" content="https://makerlens.kokoroou.com/events/og-image.png">
+<meta name="twitter:image:alt" content="MakerLens Events — RPG Maker events as a flow graph, in your browser">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://makerlens.kokoroou.com/guides/events/dialogue/#webpage",
+      "url": "https://makerlens.kokoroou.com/guides/events/dialogue/",
+      "name": "Read RPG Maker Events & Dialogue — No Editor Needed",
+      "description": "Read the dialogue, choices and conditions of any RPG Maker 2000 to MZ game as a flow graph in your browser, without the editor or a plugin. Read-only.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://makerlens.kokoroou.com/#website"
+      },
+      "about": {
+        "@id": "https://makerlens.kokoroou.com/events/#app"
+      },
+      "breadcrumb": {
+        "@id": "https://makerlens.kokoroou.com/guides/events/dialogue/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://makerlens.kokoroou.com/guides/events/dialogue/#howto"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://makerlens.kokoroou.com/guides/events/dialogue/#howto",
+      "name": "Read RPG Maker events and dialogue without the editor",
+      "description": "Read the dialogue, choices and conditions of any RPG Maker 2000 to MZ game as a flow graph in your browser, without the editor or a plugin. Read-only.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://makerlens.kokoroou.com/#website"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://makerlens.kokoroou.com/guides/events/dialogue/#webpage"
+      },
+      "author": {
+        "@id": "https://makerlens.kokoroou.com/#author"
+      },
+      "tool": [
+        {
+          "@id": "https://makerlens.kokoroou.com/events/#app"
+        }
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Open the game folder",
+          "text": "Open MakerLens Events, press Select Game Folder and pick the game’s root folder (next to Game.exe) or its data/ folder. An archive such as Game.rgss3a is read in place.",
+          "url": "https://makerlens.kokoroou.com/guides/events/dialogue/#step-1"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Pick a map, then an event",
+          "text": "Maps are listed in the sidebar in the editor’s own order. Pick one, then an event; events with several pages have page tabs above the graph.",
+          "url": "https://makerlens.kokoroou.com/guides/events/dialogue/#step-2"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Read the graph",
+          "text": "Five kinds of node: dialogue (with the speaker in MZ), choices, conditions with their Else branch, labels, and jumps, each with a dashed arrow back to its label. \\N[n] and \\V[n] are shown as the actor and variable names.",
+          "url": "https://makerlens.kokoroou.com/guides/events/dialogue/#step-3"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Open a node",
+          "text": "Click a node to read its full text in the side panel. To know which branch a line belongs to, follow the arrows back up to the choice or condition above it.",
+          "url": "https://makerlens.kokoroou.com/guides/events/dialogue/#step-4"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Search and play",
+          "text": "Type in the sidebar’s search box (or press /) to find events and scenes by name. Scenes that show pictures with dialogue are listed first; Play plays them with their pictures and sound.",
+          "url": "https://makerlens.kokoroou.com/guides/events/dialogue/#step-5"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://makerlens.kokoroou.com/guides/events/dialogue/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "MakerLens",
+          "item": "https://makerlens.kokoroou.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://makerlens.kokoroou.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Events & dialogue",
+          "item": "https://makerlens.kokoroou.com/guides/events/dialogue/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/css/landing.css">
+<script src="/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<svg class="sprites" width="0" height="0" aria-hidden="true" focusable="false">
+<symbol id="s-hero" viewBox="0 0 12 14"><rect class="pk" x="4" y="0" width="4" height="1"/><rect class="pk" x="3" y="1" width="1" height="1"/><rect class="ph" x="4" y="1" width="4" height="1"/><rect class="pk" x="8" y="1" width="1" height="1"/><rect class="pk" x="2" y="2" width="1" height="1"/><rect class="ph" x="3" y="2" width="6" height="1"/><rect class="pk" x="9" y="2" width="1" height="1"/><rect class="pk" x="2" y="3" width="1" height="1"/><rect class="ph" x="3" y="3" width="1" height="1"/><rect class="ps" x="4" y="3" width="4" height="1"/><rect class="ph" x="8" y="3" width="1" height="1"/><rect class="pk" x="9" y="3" width="1" height="1"/><rect class="pk" x="2" y="4" width="1" height="1"/><rect class="ps" x="3" y="4" width="1" height="1"/><rect class="pk" x="4" y="4" width="1" height="1"/><rect class="ps" x="5" y="4" width="2" height="1"/><rect class="pk" x="7" y="4" width="1" height="1"/><rect class="ps" x="8" y="4" width="1" height="1"/><rect class="pk" x="9" y="4" width="1" height="1"/><rect class="pk" x="2" y="5" width="1" height="1"/><rect class="ps" x="3" y="5" width="6" height="1"/><rect class="pk" x="9" y="5" width="1" height="1"/><rect class="pk" x="3" y="6" width="1" height="1"/><rect class="ps" x="4" y="6" width="4" height="1"/><rect class="pk" x="8" y="6" width="1" height="1"/><rect class="pk" x="2" y="7" width="1" height="1"/><rect class="pc" x="3" y="7" width="6" height="1"/><rect class="pk" x="9" y="7" width="1" height="1"/><rect class="pk" x="1" y="8" width="1" height="1"/><rect class="pc" x="2" y="8" width="8" height="1"/><rect class="pk" x="10" y="8" width="1" height="1"/><rect class="pk" x="1" y="9" width="1" height="1"/><rect class="ps" x="2" y="9" width="1" height="1"/><rect class="pc" x="3" y="9" width="2" height="1"/><rect class="pw" x="5" y="9" width="2" height="1"/><rect class="pc" x="7" y="9" width="2" height="1"/><rect class="ps" x="9" y="9" width="1" height="1"/><rect class="pk" x="10" y="9" width="1" height="1"/><rect class="pk" x="2" y="10" width="1" height="1"/><rect class="pc" x="3" y="10" width="6" height="1"/><rect class="pk" x="9" y="10" width="1" height="1"/><rect class="pk" x="2" y="11" width="1" height="1"/><rect class="pb" x="3" y="11" width="2" height="1"/><rect class="pk" x="5" y="11" width="2" height="1"/><rect class="pb" x="7" y="11" width="2" height="1"/><rect class="pk" x="9" y="11" width="1" height="1"/><rect class="pk" x="2" y="12" width="1" height="1"/><rect class="pb" x="3" y="12" width="2" height="1"/><rect class="pb" x="7" y="12" width="2" height="1"/><rect class="pk" x="9" y="12" width="1" height="1"/><rect class="pk" x="2" y="13" width="3" height="1"/><rect class="pk" x="7" y="13" width="3" height="1"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="/" translate="no" aria-label="MakerLens home"><svg class="mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect class="lp" x="7" y="7" width="2" height="2"/><rect class="lp" x="9" y="9" width="2" height="2"/><rect class="lp" x="11" y="7" width="2" height="2"/></svg><span>Maker<b>Lens</b></span></a>
+  <nav aria-label="Main"><a href="/assets/">Assets</a><a href="/events/">Events</a><a href="/privacy.html">Privacy</a><a href="/legal.html">Legal</a></nav>
+  <button class="theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="i-sun" width="20" height="20" aria-hidden="true"><use href="#i-sun"/></svg><svg class="i-moon" width="20" height="20" aria-hidden="true"><use href="#i-moon"/></svg></button>
+</div></header>
+
+<main id="main">
+<section class="page-head guide-head"><div class="wrap">
+  <div>
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">MakerLens</a></li><li><a href="/guides/">Guides</a></li><li><a href="/guides/events/dialogue/">Events & dialogue</a></li></ol></nav>
+    <span class="kicker">Guide · MakerLens Events</span>
+    <h1 class="rise">Read RPG Maker events and dialogue without the editor</h1>
+    <p class="lede rise">You do not need RPG Maker, the project file or a plugin to read what a released game says and when. Open its folder in MakerLens Events and each event becomes a flow graph of its dialogue, choices and conditions.</p>
+    <div class="cta rise"><a class="btn btn-p" href="/events/">Open MakerLens Events <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  </div>
+  <aside class="spec rise" aria-label="At a glance"><dl>
+    <dt>Engines</dt><dd>2000, 2003, XP, VX, VX Ace, MV, MZ</dd>
+    <dt>Reads</dt><dd>Maps, common events, names</dd>
+    <dt>Shows</dt><dd>Dialogue, choices, conditions, labels, jumps</dd>
+    <dt>Mode</dt><dd>Read-only</dd>
+  </dl></aside>
+</div></section>
+<div class="wrap doc">
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#about">How it works</a></li><li><a href="#steps">Steps</a></li><li><a href="#limits">Limits</a></li><li><a href="#who">Who it is for</a></li><li><a href="#private">Your files</a></li></ul></aside>
+  <div class="doc-body guide">
+<section id="about"><h2>How it works</h2>
+<p>Every RPG Maker game stores its events as lists of commands. MV and MZ keep them in plain JSON (<code>data/Map001.json</code>, <code>data/CommonEvents.json</code>); VX Ace, VX and XP in Ruby files (<code>.rvdata2</code>, <code>.rvdata</code>, <code>.rxdata</code>), often packed in an archive; 2000 and 2003 in <code>RPG_RT.ldb</code>, <code>RPG_RT.lmt</code> and <code>Map0001.lmu</code>.</p>
+<p>MakerLens Events reads those files in your browser and draws each event page as a graph you can follow, with the switch, variable and actor names from the game’s own database.</p>
+<figure class="g-fig"><svg class="fig" viewBox="0 0 320 348" role="img" aria-labelledby="gf-t gf-d">
+  <title id="gf-t">An event page drawn as a flow graph</title>
+  <desc id="gf-d">The elder says “The seal on the gate has broken.” A choice follows: “Open it?” Yes leads to a condition on the switch Gate key; No leads to the hero’s line “Not yet.”</desc>
+  <rect x="1" y="1" width="318" height="346" rx="10" class="plate"/>
+  <path d="M160 74v26" class="edge" marker-end="url(#ga)"/><path d="M90 160v38" class="edge" marker-end="url(#ga)"/><path d="M230 160v38" class="edge" marker-end="url(#ga)"/>
+  <text x="98" y="186" class="n-l">Yes</text><text x="238" y="186" class="n-l">No</text>
+  <g class="n-d"><rect x="16" y="16" width="288" height="58" rx="6"/><rect x="16" y="16" width="5" height="58" rx="2" class="bar"/><text x="30" y="38" class="n-t">Elder · dialogue</text><text x="30" y="62" class="n-b">The seal on the gate has broken.</text></g>
+  <g class="n-c"><rect x="16" y="102" width="288" height="58" rx="6"/><rect x="16" y="102" width="5" height="58" rx="2" class="bar"/><text x="30" y="124" class="n-t">Choice</text><text x="30" y="148" class="n-b">Open it? · Yes · No</text></g>
+  <g class="n-k"><rect x="16" y="200" width="140" height="80" rx="6"/><rect x="16" y="200" width="5" height="80" rx="2" class="bar"/><text x="28" y="222" class="n-t">Condition</text><text x="28" y="246" class="n-b">Switch:</text><text x="28" y="266" class="n-b">Gate key</text></g>
+  <g class="n-d"><rect x="164" y="200" width="140" height="80" rx="6"/><rect x="164" y="200" width="5" height="80" rx="2" class="bar"/><text x="176" y="222" class="n-t">Hero</text><text x="176" y="246" class="n-b">Not yet.</text></g>
+  <text x="16" y="318" class="g-lb">click a node: its full text</text><text x="16" y="336" class="g-lb">opens in the side panel</text>
+  <defs><marker id="ga" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M1 1l8 4-8 4z"/></marker></defs>
+</svg><figcaption>Illustration with made-up lines. Each colour is a kind of node.</figcaption></figure></section>
+<section id="steps"><h2>Steps</h2>
+<ol class="howto">
+<li id="step-1"><h3>Open the game folder</h3><p>Open <a href="/events/">MakerLens Events</a>, press <strong>Select Game Folder</strong> and pick the game’s root folder (next to <code>Game.exe</code>) or its <code>data/</code> folder. An archive such as <code>Game.rgss3a</code> is read in place.</p></li>
+<li id="step-2"><h3>Pick a map, then an event</h3><p>Maps are listed in the sidebar in the editor’s own order. Pick one, then an event; events with several pages have page tabs above the graph.</p></li>
+<li id="step-3"><h3>Read the graph</h3><p>Five kinds of node: dialogue (with the speaker in MZ), choices, conditions with their Else branch, labels, and jumps, each with a dashed arrow back to its label. <code>\N[n]</code> and <code>\V[n]</code> are shown as the actor and variable names.</p></li>
+<li id="step-4"><h3>Open a node</h3><p>Click a node to read its full text in the side panel. To know which branch a line belongs to, follow the arrows back up to the choice or condition above it.</p></li>
+<li id="step-5"><h3>Search and play</h3><p>Type in the sidebar’s search box (or press <kbd>/</kbd>) to find events and scenes by name. Scenes that show pictures with dialogue are listed first; <strong>Play</strong> plays them with their pictures and sound.</p></li>
+</ol>
+<p class="links-row"><a class="link-arrow" href="/events/">Open MakerLens Events <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p></section>
+<section id="limits"><h2>What the graph does not show yet</h2>
+<ul>
+<li>Commands other than the five above, such as Control Switches, Transfer Player, a Common Event call or a script, are not drawn.</li>
+<li>The conditions on an event page’s own settings (the editor’s page conditions) are not shown; switch between the page tabs to compare pages.</li>
+<li>Some games pack every file into the <code>.exe</code> or encrypt <code>data/</code> with a plugin. Those cannot be read.</li>
+<li>Nothing can be edited or exported: the tool is read-only.</li>
+</ul></section>
+<section id="who"><h2>Who this is for</h2>
+<p>This guide is for people who study a game they own or have permission to work on:</p>
+<ul>
+<li><strong>guide and wiki writers</strong> who need the exact condition behind a scene;</li>
+<li><strong>translators</strong> who need to know when, and in which branch, a line is said;</li>
+<li><strong>developers</strong> reviewing tangled events in their own game;</li>
+<li><strong>researchers</strong> studying how RPG Maker events are stored.</li>
+</ul>
+<p>MakerLens Events only reads the game and changes nothing. Reusing a game’s story or text elsewhere may need the rights holder’s permission: see the <a href="/legal.html">Legal notice</a>.</p></section>
+<section id="private"><h2>Your files stay on your device</h2>
+<p>Your browser reads the files with the File API and decodes them in memory, on your device. Nothing is uploaded and nothing is written back to the game. The only data the page sends is an anonymous count of page views and of a few actions by name, never what you open: see the <a href="/privacy.html#files">privacy page</a>.</p></section>
+<section id="related" aria-labelledby="related-h"><h2 id="related-h">Read next</h2>
+<p class="links-row"><a class="link-arrow" href="/events/faq.html">Events FAQ: folders, the graph, scenes and saves <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="link-arrow" href="/guides/events/endings/">Endings &amp; hidden routes guide <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="link-arrow" href="/guides/">All guides <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p></section>
+  </div>
+</div>
+<section class="closing" aria-labelledby="close-h"><div class="wrap">
+  <h2 id="close-h">Pick a folder. See what is inside.</h2>
+  <p>Two tools, one switch between them. Nothing is uploaded.</p>
+  <div class="cta"><a class="btn btn-p" href="/assets/">Open Assets</a><a class="btn btn-s" href="/events/">Open Events</a></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/" translate="no"><svg class="mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect class="lp" x="7" y="7" width="2" height="2"/><rect class="lp" x="9" y="9" width="2" height="2"/><rect class="lp" x="11" y="7" width="2" height="2"/></svg><span>Maker<b>Lens</b></span></a>
+  <p>Free tools to look inside RPG Maker games, right in your browser. Files never leave your device.</p></div>
+  <nav aria-label="Tools"><h2>Tools</h2><ul><li><a href="/assets/">MakerLens Assets</a></li><li><a href="/events/">MakerLens Events</a></li><li><a href="/assets/faq.html">Assets FAQ</a></li><li><a href="/events/faq.html">Events FAQ</a></li><li><a href="/guides/">Guides</a></li></ul></nav>
+  <nav aria-label="About"><h2>About</h2><ul><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/copyright.html">Copyright</a></li><li><a href="/legal.html">Legal</a></li><li><a href="https://github.com/Kokoroou/makerlens/discussions" rel="noopener">Community</a></li><li><a href="https://github.com/Kokoroou/makerlens" rel="noopener">GitHub</a></li></ul></nav>
+</div></footer>
+
+<script src="/assets/js/site.js"></script>
+<script src="/assets/js/analytics.js"></script>
+</body>
+</html>

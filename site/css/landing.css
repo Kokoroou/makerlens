@@ -1,4 +1,4 @@
-/* MakerLens site pages: landing, Privacy, Legal, 404.
+/* MakerLens site pages: landing, Privacy, Legal, Guides, 404.
    Colours, fonts and radii come from MakerLens Assets' design tokens
    (/assets/css/tokens.css: slate neutrals, one green action colour), so the family stays in
    sync. Only what the marketing pages need on top is defined here (pixel-art colours, the
@@ -350,6 +350,52 @@ details.q .a li::marker { color: var(--a); }
 .sum a:hover b { color: var(--a); }
 .sum .ic { flex: none; color: var(--a); }
 
+/* Guides (/guides/ and /guides/<tool>/<topic>/): the Legal page's head and two-column doc,
+   plus a breadcrumb, numbered steps and one SVG figure drawn at 320 units wide, so its text
+   stays >= 12px on a 320px phone. */
+.crumbs ol { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; align-items: center; font: 400 14px/1.3 var(--mono); color: var(--t2); }
+.crumbs li { display: inline-flex; align-items: center; }
+.crumbs li + li::before { content: "/"; padding: 0 8px; color: var(--t2); }
+.crumbs a { display: inline-flex; align-items: center; min-height: 44px; color: var(--t); }
+.crumbs [aria-current] { color: var(--t2); }
+.page-head h1 code { font-size: .8em; padding: 0 6px; }
+.page-head .cta { margin-top: 28px; }
+.doc-body h3 code, .g-cards h3 code { font-size: .85em; }
+kbd { font: 700 .85em var(--mono); border: 1px solid var(--t); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--s1); color: var(--t); }
+.g-fig { margin: 28px 0 0; max-width: 420px; }
+.g-fig .fig { filter: none; }
+.g-fig .plate { filter: drop-shadow(4px 4px 0 var(--shadow)); }
+.g-fig figcaption { margin-top: 18px; }
+.g-hex { font: 400 15px var(--mono); fill: var(--t2); white-space: pre; }
+.g-hex.on { fill: var(--a); font-weight: 700; }
+.g-lb { font: 400 14px var(--mono); fill: var(--t2); }
+.g-kv { font: 700 14px var(--mono); fill: var(--t); }
+.g-key { fill: var(--s1); stroke: var(--a); stroke-width: 2; }
+.g-chk { fill: url(#gchk); stroke: var(--bd2); }
+.g-tree text { font: 400 15px var(--mono); fill: var(--t2); }
+.g-tree .g-f { fill: var(--t); font-weight: 700; }
+.g-tree .g-nb { font-size: 14px; fill: var(--a); }
+.g-on { fill: var(--s1); stroke: var(--bd2); }
+.g-fig .n-t, .g-fig .n-l { font-size: 14px; }
+.g-fig .n-b { font-size: 15px; }
+.doc-body .howto { list-style: none; counter-reset: st; padding: 0; margin-top: 0; }
+.howto > li { counter-increment: st; display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; margin-top: 0; padding: 20px 0; border-top: 1px solid var(--bd2); }
+.howto > li:first-child { border-top: 0; padding-top: 4px; }
+.howto > li::before { content: counter(st); grid-row: span 2; width: 44px; height: 44px; display: grid; place-items: center; font: 700 20px var(--serif); color: var(--a-on); background: var(--a-bg); border: 2px solid var(--t); border-radius: 50%; }
+.howto h3 { font-size: 20px; line-height: 1.3; align-self: center; }
+.doc-body .howto p { margin-top: 6px; }
+.g-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.g-cards a { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 22px 22px 18px; border: 2px solid var(--t); border-radius: var(--r); background: var(--s1); box-shadow: 4px 4px 0 var(--shadow); text-decoration: none; color: var(--t); }
+.g-cards a:hover { color: var(--t); transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--shadow); }
+.g-cards h3 { font-size: 22px; line-height: 1.25; }
+.g-cards p { font-size: 16px; color: var(--t2); }
+.g-k { align-self: flex-start; font: 700 13px/1.3 var(--mono); color: var(--a); }
+.g-go { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font: 700 15px/1.2 var(--mono); color: var(--t); }
+.g-go svg { width: 16px; height: 16px; }
+.g-cards a:hover .g-go { color: var(--a); }
+.guide-group .sec-head { margin-bottom: 32px; }
+.sec.guide-group { padding: 64px 0; }
+
 /* 404 */
 .notfound { max-width: 640px; margin: 0 auto; padding: 80px 24px 96px; text-align: center; }
 .notfound h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.1; letter-spacing: -.02em; }
@@ -374,7 +420,7 @@ details.q .a li::marker { color: var(--a); }
   /* the lens drifts over the encrypted bytes, as if scanning them */
   .hero-fig .handle, .hero-fig .ring, .hero-fig > circle, .hero-fig > g[clip-path] { animation: scan 9s ease-in-out 1.2s infinite alternate; }
   @keyframes scan { from { transform: translate(-30px, -18px); } to { transform: translate(26px, 14px); } }
-  .btn { transition: transform .15s var(--ease), box-shadow .15s var(--ease), background-color .15s; }
+  .btn, .g-cards a { transition: transform .15s var(--ease), box-shadow .15s var(--ease), background-color .15s; }
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
@@ -409,6 +455,7 @@ details.q .a li::marker { color: var(--a); }
   .foot-brand, .foot .fine { grid-column: 1 / -1; }
   .toc { position: static; }
   .two { grid-template-columns: 1fr; }
+  .g-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .page-head .stamp-row { justify-content: flex-start; }
 }
 
@@ -566,6 +613,10 @@ details.q .a li::marker { color: var(--a); }
    figures carry their own labels), and the scene player only on wider screens (the graph
    above it already shows the same line). The graph keeps its size so its text stays >= 12px. */
 @media (max-width: 640px) {
+  .g-cards { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .sec.guide-group { padding: 32px 0; }
+  .howto > li { column-gap: 12px; }
+  .g-fig { margin-left: auto; margin-right: auto; }
   .grid li:nth-child(n+4) { display: none; }
   .sec figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   #events .graph-mini { display: none; }
