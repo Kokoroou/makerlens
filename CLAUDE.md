@@ -47,7 +47,7 @@ npm run dev   # wrangler dev on http://localhost:8787/
 ## CI/CD
 
 - `.github/workflows/ci.yml` — agent-toolkit quality gate; builds from the tools' `main` and runs `npm run check` and `npm test` (+ Gitleaks, Semgrep).
-- `.github/workflows/deploy.yml` — on push to `main`, `repository_dispatch: tool-updated` (sent by each tool repo's `notify-makerlens.yml`) or by hand with optional tool refs: runs both tool repos' own checks, `npm test`, builds, checks, `wrangler deploy` (makerlens-site), `wrangler deploy -c wrangler.redirect.jsonc` (the redirect), then `node scripts/indexnow.mjs` (continue-on-error: a failed ping never fails the deploy, so a new page reaches Bing as soon as it is in `site/sitemap.xml`). Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
+- `.github/workflows/deploy.yml` — on push to `main`, `repository_dispatch: tool-updated` (sent by each tool repo's `notify-makerlens.yml`) or by hand with optional tool refs: job `build` (no secrets) runs both tool repos' own checks, `npm test`, builds, checks and uploads `_site` as an artifact; job `deploy` (the only one with secrets, checks out this repo alone, `npm ci --ignore-scripts`, so no tool code ever runs next to the Cloudflare token) downloads it and runs `wrangler deploy` (makerlens-site), `wrangler deploy -c wrangler.redirect.jsonc` (the redirect), then `node scripts/indexnow.mjs` (continue-on-error: a failed ping never fails the deploy, so a new page reaches Bing as soon as it is in `site/sitemap.xml`). Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
 - `wrangler` is pinned exactly in `package.json` (4.153.0+: earlier versions pull a vulnerable undici) (Dependabot updates it with a cooldown).
 
 ## Rules
@@ -81,7 +81,7 @@ One format, so search results look like one family:
 ```
 
 - **Brand last, always `| MakerLens`** (never "MakerLens Events/Assets" as the suffix: the tool name is already in the topic or the entity graph). Inside the title use an em dash ` — ` between topic and qualifier, never `:`; no other separators.
-- **Topic first** and keyword-first: what people search ("RPG Maker Asset Extractor", "RPG Maker Event Viewer", "… FAQ"). The qualifier lists what is supported or what it does (engines, `.rpgmvp, .png_`, "2000 to MZ, All Versions").
+- **Topic first** and keyword-first: what people search ("RPG Maker Asset Viewer", "RPG Maker Event Viewer", "… FAQ"; keep "extract" out of titles and descriptions, the owner's legal decision). The qualifier lists what is supported or what it does (engines, `.rpgmvp, .png_`, "2000 to MZ, All Versions").
 - **About 60 characters** (hard max 65, counted as shown: `&amp;` is one) so Google does not truncate; Title Case; `&` is written `&amp;` in HTML.
 - **`og:title` and `twitter:title` equal `<title>`** (set them together).
 - Secondary pages keep the tool's topic: `{Topic} FAQ — {Qualifier} | MakerLens`. Utility pages are short: `Privacy — … | MakerLens`, `Page Not Found | MakerLens`. Vietnamese pages (`…/vi/`) use sentence case in Vietnamese and the same `| MakerLens` suffix.
@@ -91,9 +91,9 @@ Current titles:
 
 | Page | Title |
 |---|---|
-| `/` | RPG Maker Tools Online — Extractor & Event Viewer \| MakerLens |
-| `/assets/` | RPG Maker Asset Extractor — 2000 to MZ, All Versions \| MakerLens |
-| `/assets/faq.html` | RPG Maker Extractor FAQ — .rpgmvp, .png_, .rgss3a \| MakerLens |
+| `/` | RPG Maker Tools Online — Asset & Event Viewer \| MakerLens |
+| `/assets/` | RPG Maker Asset Viewer — Images, Audio, Archives \| MakerLens |
+| `/assets/faq.html` | RPG Maker Asset Viewer FAQ — .rpgmvp, .rgss3a \| MakerLens |
 | `/privacy.html` (the old `/assets/privacy.html` redirects here) | Privacy — Anonymous Stats, No Uploads \| MakerLens |
 | `/legal.html` | Legal — Intended Use & Takedowns \| MakerLens |
 | `/terms.html` | Terms of Use — Free, As Is, No Account Needed \| MakerLens |
@@ -108,7 +108,7 @@ Current titles:
 | `/guides/assets/2000-2003/` | RPG Maker 2000 & 2003 Viewer — .xyz Images & Events \| MakerLens |
 | `/guides/events/dialogue/` | Read RPG Maker Events & Dialogue — No Editor Needed \| MakerLens |
 | `/guides/events/endings/` | RPG Maker Ending Conditions — Find Hidden Routes \| MakerLens |
-| `/events/` | RPG Maker Event Viewer — 2000 to MZ, Graph & Scenes \| MakerLens |
+| `/events/` | RPG Maker Event Viewer — Flow Graph & Scenes \| MakerLens |
 | `/events/faq.html` | RPG Maker Event Viewer FAQ — Folders, Scenes, Saves \| MakerLens |
 | 404 | Page Not Found \| MakerLens |
 
