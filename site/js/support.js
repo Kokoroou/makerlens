@@ -19,9 +19,11 @@ function crc16(s) {
 }
 // o: { bin, account, amount (VND, whole number, optional), note (ASCII, optional),
 //      mcc, name, city (optional: copied from the bank's own QR, so a code without an amount is the bank's) }
+// Always a static code (01 = 11): the amount and note fill the banking app's form, and the visitor
+// can still change the amount there (a dynamic code, 12, lets apps lock it as a one-time bill).
 function vietqr(o) {
   var amount = o.amount ? Math.round(o.amount) : 0;
-  var s = emv('00', '01') + emv('01', amount ? '12' : '11') +
+  var s = emv('00', '01') + emv('01', '11') +
     emv('38', emv('00', 'A000000727') + emv('01', emv('00', o.bin) + emv('01', o.account)) + emv('02', 'QRIBFTTA')) +
     (o.mcc ? emv('52', o.mcc) : '') + emv('53', '704') + (amount ? emv('54', amount) : '') + emv('58', 'VN') +
     (o.name ? emv('59', o.name) : '') + (o.city ? emv('60', o.city) : '') +
@@ -90,7 +92,7 @@ function initSupport(doc) {
     var cfg = {};
     ['bin', 'account', 'note', 'mcc', 'name', 'city'].forEach(function (k) { cfg[k] = box.getAttribute('data-' + k) || ''; });
     var svg = box.querySelector('svg'), path = svg.querySelector('path');
-    var other = root.querySelector('[data-other]'), out = root.querySelector('[data-amount-out]');
+    var other = root.querySelector('[data-other]');
     var save = root.querySelector('[data-save]');
     var current = null;
     function amount() {
@@ -102,12 +104,11 @@ function initSupport(doc) {
     }
     function draw() {
       var a = amount();
-        var picked = root.querySelector('input[name="amount"]:checked');
+      var picked = root.querySelector('input[name="amount"]:checked');
       other.closest('[data-other-row]').hidden = !(picked && picked.value === 'other');
       current = qrSVG(vietqr({ bin: cfg.bin, account: cfg.account, amount: a, note: cfg.note, mcc: cfg.mcc, name: cfg.name, city: cfg.city }));
       svg.setAttribute('viewBox', '0 0 ' + current.n + ' ' + current.n);
       path.setAttribute('d', current.path);
-      out.textContent = a ? fmt.format(a) : out.getAttribute('data-any');
     }
     root.querySelectorAll('input[name="amount"]').forEach(function (r) { r.addEventListener('change', draw); });
     other.addEventListener('input', draw);
