@@ -20,7 +20,7 @@ Step-by-step pages, one question each, ending in the tool that does it: https://
 ## Who it's for
 
 - Assets: modders and translators working with the rights holder's permission, developers and artists recovering their own work, anyone who wants to look at a game's images and music without installing software.
-- Events: guide and wiki writers, dataminers and speedrunners (ending and hidden-route conditions), translators who need a line's branch, developers reviewing tangled events.
+- Events: guide and wiki writers, players and speedrunners (ending and hidden-route conditions), translators who need a line's branch, developers reviewing tangled events.
 
 Not for editing, repackaging or redistributing games.
 
@@ -37,7 +37,8 @@ Not for editing, repackaging or redistributing games.
 - Legal (intended use, user responsibility, takedown requests): https://makerlens.kokoroou.com/legal.html
 - Terms of use (free, as is, no account): https://makerlens.kokoroou.com/terms.html
 - Copyright (how to report an infringement; reviewed within 72 hours): https://makerlens.kokoroou.com/copyright.html
-- Vietnamese versions of these pages: https://makerlens.kokoroou.com/privacy/vi/, /terms/vi/, /copyright/vi/, /legal/vi/
+- Support (tips that help keep MakerLens free: Ko-fi from abroad, VietQR bank transfer in Vietnam): https://makerlens.kokoroou.com/support.html
+- Vietnamese versions of these pages: https://makerlens.kokoroou.com/privacy/vi/, /terms/vi/, /copyright/vi/, /legal/vi/, /support/vi/
 
 ## Source
 

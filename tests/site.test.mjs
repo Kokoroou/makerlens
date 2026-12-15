@@ -2,7 +2,7 @@
 // home, and the sitemap (no network, no build needed).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -58,7 +58,7 @@ test('guides never say a key is worked out from the files, and lead with viewing
 test('page titles follow the family format', () => {
   for (const f of ['index.html', 'privacy.html', 'legal.html', 'terms.html', 'copyright.html', '404.html',
     'privacy/vi/index.html', 'legal/vi/index.html', 'terms/vi/index.html', 'copyright/vi/index.html',
-    'guides/index.html', ...GUIDES.map(g => g.slice(1) + 'index.html')]) {
+    'support.html', 'support/vi/index.html', 'guides/index.html', ...GUIDES.map(g => g.slice(1) + 'index.html')]) {
     const t = read(f).match(/<title>([^<]*)<\/title>/)[1];
     assert.match(t, / \| MakerLens$/, f);
     const shown = t.replace(/&amp;/g, '&');
@@ -68,20 +68,22 @@ test('page titles follow the family format', () => {
 });
 
 const LEGAL_PAGES = ['privacy.html', 'terms.html', 'copyright.html', 'legal.html'];
+// Pages with a Vietnamese twin: the legal pages plus Support.
+const PAIRED = [...LEGAL_PAGES, 'support.html'];
 
 const viOf = f => f.replace(/\.html$/, '/vi/');
 
 test('every legal page has a Vietnamese twin at <page>/vi/ (suffix, no /vi/ prefix), both listed in the sitemap', () => {
   const xml = read('sitemap.xml');
   assert.ok(!existsSync(join(site, 'vi')), 'no /vi/ prefix folder');
-  for (const f of LEGAL_PAGES) {
+  for (const f of PAIRED) {
     assert.ok(existsSync(join(site, viOf(f), 'index.html')), viOf(f));
     for (const p of [f, viOf(f)]) assert.ok(xml.includes(`<loc>https://makerlens.kokoroou.com/${p}</loc>`), p);
   }
 });
 
 test('the language links sit in the footer, one per language, the current one marked', () => {
-  for (const f of LEGAL_PAGES) {
+  for (const f of PAIRED) {
     for (const [page, cur] of [[f, '/' + f], [viOf(f) + 'index.html', '/' + viOf(f)]]) {
       const html = read(page);
       assert.ok(!html.includes('lang-alt'), `${page}: no language banner at the top`);
@@ -108,5 +110,23 @@ test('the contact address is receive-only and points to GitHub Issues for replie
     const html = read(f);
     assert.ok(html.includes('mailto:contact+makerlens@kokoroou.com'), f);
     assert.ok(html.includes('https://github.com/Kokoroou/makerlens/issues'), f);
+  }
+});
+
+test('Support: one page per language, linked from every footer; the tip platform is named only there', () => {
+  const pages = readdirSync(site, { recursive: true }).filter(f => f.endsWith('.html') && !f.startsWith('naver'));
+  for (const f of pages) {
+    const html = read(f);
+    const isSupport = f === 'support.html' || f === join('support', 'vi', 'index.html');
+    if (!isSupport) assert.ok(!html.includes('ko-fi.com'), `${f}: link /support.html, not the tip platform (it may change)`);
+    if (!html.includes('<footer')) continue;
+    const foot = html.split('<footer')[1];
+    const vi = /<html lang="vi">/.test(html);
+    assert.ok(foot.includes(vi ? 'href="/support/vi/"' : 'href="/support.html"'), `${f}: footer links Support`);
+  }
+  for (const f of ['support.html', 'support/vi/index.html']) {
+    const html = read(f);
+    assert.ok(html.includes('href="https://ko-fi.com/makerlens"'), `${f}: Ko-fi`);
+    assert.ok(html.includes('src="/img/support-qr-vn.png"'), `${f}: Vietnamese QR code`);
   }
 });
