@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.2.0](https://github.com/Kokoroou/makerlens/compare/v1.1.0...v1.2.0) (2026-12-15)
+
+
+### Features
+
+* give the site's WebSite JSON-LD alternate names ([#45](https://github.com/Kokoroou/makerlens/issues/45)) ([f30b6ed](https://github.com/Kokoroou/makerlens/commit/f30b6edad06b62c547d461b93708f9c65e8aa063))
+* Support link in the header, shorter two-column bank QR panel ([#50](https://github.com/Kokoroou/makerlens/issues/50)) ([3945eae](https://github.com/Kokoroou/makerlens/commit/3945eaeb794bf67323321e713614a9ac50d2f85a))
+* support page with Ko-fi and VietQR ([#47](https://github.com/Kokoroou/makerlens/issues/47)) ([9f92c26](https://github.com/Kokoroou/makerlens/commit/9f92c2641811781cb7bff1a1babca532c05b51a0))
+
 ## [1.1.0](https://github.com/Kokoroou/makerlens/compare/v1.0.0...v1.1.0) (2026-12-09)
 
 
