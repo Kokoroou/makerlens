@@ -127,6 +127,7 @@ const REQUIRED = {
   'legal.html': ['does', 'use', 'not', 'you', 'rights', 'takedown'],
   'terms.html': ['accept', 'prohibited', 'as-is', 'changes', 'law'],
   'copyright.html': ['report', 'review', 'tools'],
+  'support.html': ['international', 'vietnam', 'other'],
 };
 for (const [en, ids] of Object.entries(REQUIRED)) {
   const vi = en.replace(/\.html$/, '/vi/');

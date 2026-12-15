@@ -264,6 +264,66 @@ details.q .a li::marker { color: var(--a); }
 .closing .btn { box-shadow: 4px 4px 0 rgba(74, 222, 128, .4); border-color: var(--on-night); }
 .closing .btn-p { background: #22c55e; color: #0f172a; }
 .closing .btn-s { background: transparent; color: var(--on-night); }
+.closing .support { margin-top: 28px; font-size: 16px; }
+.closing .support a { color: var(--night-a); text-underline-offset: 3px; }
+/* Support page: the give card (tabs, amount chips, QR, bank details, thank-you). */
+.support-head .wrap { align-items: start; }
+.give { border: 2px solid var(--t); border-radius: var(--r); background: var(--s1); box-shadow: 6px 6px 0 var(--shadow); overflow: hidden; }
+.give-tabs { display: flex; border-bottom: 2px solid var(--t); }
+.give-tabs[hidden] { display: none; }
+.give-tabs button { flex: 1 1 0; min-height: 48px; padding: 8px 12px; border: 0; background: var(--s2); color: var(--t2); font: 700 14px/1.2 var(--mono); cursor: pointer; touch-action: manipulation; }
+.give-tabs button + button { border-left: 2px solid var(--t); }
+.give-tabs button:hover { color: var(--t); }
+.give-tabs button[aria-selected="true"] { background: var(--s1); color: var(--t); box-shadow: inset 0 -4px 0 var(--a-bg); }
+.give-panel { padding: 20px; scroll-margin-top: 72px; }
+.give-panel + .give-panel { border-top: 2px solid var(--t); }
+.give-tabs:not([hidden]) ~ .give-panel { border-top: 0; }
+.give-panel h2 { font-size: 24px; line-height: 1.2; text-wrap: balance; }
+.give-panel > p { margin-top: 10px; color: var(--t2); font-size: 16px; }
+.btn-block { width: 100%; }
+.give-panel > .give-note { font-size: 14px; line-height: 1.5; }
+.amounts { border: 0; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.amounts legend { font: 700 13px/1 var(--mono); color: var(--t2); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 8px; padding: 0; }
+.amounts label { position: relative; }
+.amounts input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.amounts span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 2px solid var(--t); border-radius: 7px; background: var(--bg); font: 700 15px/1 var(--mono); font-variant-numeric: tabular-nums; color: var(--t); }
+.amounts input:checked + span { background: var(--a-bg); color: var(--a-on); }
+.amounts input:hover + span { border-color: var(--a); }
+.amounts input:focus-visible + span { outline: 3px solid var(--a); outline-offset: 2px; }
+.other-row { display: grid; gap: 6px; }
+.other-row[hidden] { display: none; }
+.other-row label { font: 700 13px/1.2 var(--mono); color: var(--t2); }
+.other-row input { min-height: 44px; padding: 0 12px; border: 2px solid var(--t); border-radius: 7px; background: var(--bg); color: var(--t); font: 400 16px var(--mono); font-variant-numeric: tabular-nums; }
+.qr-box { margin-top: 16px; text-align: center; }
+.qr-box > noscript img { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; border-radius: var(--r); }
+/* The QR card looks like the bank app's own (white in both themes, bank and VietQR / napas 247 marks). */
+.qr-card { width: 100%; max-width: 300px; margin: 0 auto; padding: 16px 16px 14px; background: #fff; color: #0f172a; border: 2px solid var(--t); border-radius: var(--r); }
+.qr-card[hidden] { display: none; }
+.qr-card img { display: block; height: auto; }
+.qr-bank { width: 150px; margin: 0 auto 8px; }
+.qr-card svg { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+.qr-card svg path { fill: #000; }
+.give-panel .qr-brands { display: flex; justify-content: center; align-items: center; gap: 24px; margin: 6px 0 0; }
+.qr-brands img { width: auto; height: 24px; }
+.give-panel .qr-who { display: grid; gap: 2px; margin: 10px 0 0; color: #0f172a; font-size: 14px; line-height: 1.3; }
+.qr-who span { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.qr-amount { margin-top: 10px; font: 400 15px var(--mono); color: var(--t2); }
+.qr-amount b { color: var(--t); font-variant-numeric: tabular-nums; }
+.bank { margin: 16px 0 0; font-size: 16px; }
+.bank dt { margin-top: 10px; font: 400 13px var(--mono); color: var(--t2); }
+.bank dt:first-child { margin-top: 0; }
+.bank dd { margin: 2px 0 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; color: var(--t); font-weight: 700; overflow-wrap: anywhere; }
+.bank .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.copy { flex: none; min-height: 44px; min-width: 44px; padding: 0 12px; border: 2px solid var(--t); border-radius: 7px; background: var(--bg); color: var(--t); font: 700 13px/1 var(--mono); cursor: pointer; touch-action: manipulation; }
+.copy:hover { border-color: var(--a); color: var(--a); }
+.copy[hidden] { display: none; }
+.give-panel > .copy-status { min-height: 20px; margin-top: 4px; font: 400 13px var(--mono); color: var(--a); }
+.thanks { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; padding: 14px 16px; border: 2px solid var(--a-bg); border-radius: var(--r); background: var(--bg); }
+.thanks[hidden] { display: none; }
+.thanks svg { flex: none; width: 24px; height: 24px; color: var(--a); }
+.thanks p { margin: 0; color: var(--t); font-size: 16px; }
+.support-more { padding-top: 56px; padding-bottom: 64px; }
+.give-tabs button:focus-visible, .copy:focus-visible, .thanks:focus-visible { outline: 3px solid var(--a); outline-offset: -3px; }
 .closing :focus-visible, .foot :focus-visible { outline-color: var(--night-a); }
 .foot { background: #0b1120; color: var(--on-night); border-top: 4px solid #334155; padding: 52px 0 40px; }
 .foot .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 3fr); gap: 32px; align-items: start; }

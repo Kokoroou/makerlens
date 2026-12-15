@@ -7,8 +7,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 The home of the MakerLens family at `https://makerlens.kokoroou.com/`: a landing page plus the build and deploy of the tools onto **one Cloudflare Worker**, `makerlens-site` (one hostname routes to one Worker, so the tools cannot deploy themselves to subpaths). The old address `makerlens.kokoroou.workers.dev` belongs to the Worker `makerlens`, which only redirects to the new home.
 
 ```
-site/                 → /         landing page (index.html), privacy.html, terms.html, copyright.html and legal.html (one of each for both tools),
-                                  privacy/vi/, terms/vi/, copyright/vi/, legal/vi/ (Vietnamese copies of those four pages at a /vi suffix, same anchors, hreflang both ways),
+site/                 → /         landing page (index.html), privacy.html, terms.html, copyright.html and legal.html (one of each for both tools), support.html (tips),
+                                  privacy/vi/, terms/vi/, copyright/vi/, legal/vi/, support/vi/ (Vietnamese copies of those five pages at a /vi suffix, same anchors, hreflang both ways),
+                                  img/support-qr-vn.png (the owner's bank-transfer QR code, shown on both Support pages),
                                   guides/ (hub) and guides/<tool>/<topic>/ (one how-to page each, see "Guides" below),
                                   404.html, robots.txt, sitemap.xml (the only one: lists /assets/ and /events/ too), llms.txt, _headers, _redirects,
                                   css/landing.css (shared by every page of site/), js/theme-init.js (theme toggle), js/landing.js (details start closed on phones),
@@ -63,6 +64,7 @@ npm run dev   # wrangler dev on http://localhost:8787/
 - **Brand: MakerLens.** Magnifier mark, green `--a` action colour, "Maker**Lens** + suffix" wordmark.
 - **One design system.** Assets' `css/tokens.css` is the source; Events keeps a verbatim copy (each tool must also run on its own, so it cannot link `/assets/`), and `scripts/check-site.mjs` fails the build if `/events/css/tokens.css` differs from `/assets/css/tokens.css`.
 - **One entity graph (SEO).** JSON-LD uses shared `@id`s: `/#website`, `/#author`, `/assets/#app` (MakerLens Assets), `/events/#app` (MakerLens Events). The landing page declares all four; each tool page repeats its own `@id` and links back with `isPartOf`. Keep names and `applicationCategory` the same on both sides.
+- **Support (`/support.html`, `/support/vi/`).** One "give" card in the page head with two tabs (`js/support.js`; without JS both panels show, stacked): `#international` (the tip platform, today Ko-fi: `https://ko-fi.com/makerlens`) and `#vietnam` (bank transfer), plus `#other` below (ways to help without money). The English page opens on `#international`, the Vietnamese one on `#vietnam` (`data-default`); the address hash picks a tab and a tab click updates it. The Vietnam panel draws a VietQR code in the page for the chosen amount (`vietqr()` in `js/support.js`, EMVCo fields from the bank app's own QR in the `data-*` of `.qr-box`, so a code without an amount equals the bank's; encoder `js/vendor/qrcode.js`, qrcode-generator, MIT; tested in `tests/support.test.mjs`), shows the bank details with Copy buttons, a Save QR Image button (a phone cannot scan its own screen) and an "I've sent it" button that shows a thank-you on the visitor's word: nothing is checked, sent, stored or counted. `site/img/support-qr-vn.png` (the bank app's card) is the `<noscript>` fallback. Every footer and the landing's closing section link the Support page, never the platform itself (the platform may change to PayPal or another: change it in the two Support pages only; `tests/site.test.mjs` fails if `ko-fi.com` appears on any other page). Plain links only: no widget or script of the platform, so the CSP stays as it is. The page says what support is for: keeping MakerLens free for everyone. Before changing what it says a tip is for or brings, or adding anything for supporters, ask the owner (the decision and its wording rules are kept outside the repo). The VietQR code sits in a card like the bank app's own (white in both themes, the bank's mark above, VietQR and napas 247 below, cropped from the bank app's image into `site/img/logo-*.png`, which people trust), and Save QR Image draws the same card.
 
 ## Guides (`/guides/`)
 
@@ -98,6 +100,8 @@ Current titles:
 | `/legal.html` | Legal — Intended Use & Takedowns \| MakerLens |
 | `/terms.html` | Terms of Use — Free, As Is, No Account Needed \| MakerLens |
 | `/copyright.html` | Copyright — Report an Infringement \| MakerLens |
+| `/support.html` | Support MakerLens — Tips for Free RPG Maker Tools \| MakerLens |
+| `/support/vi/` | Ủng hộ MakerLens — Mời cà phê hoặc chuyển khoản QR \| MakerLens |
 | `/privacy/vi/` | Quyền riêng tư — Thống kê ẩn danh, không tải lên \| MakerLens |
 | `/terms/vi/` | Điều khoản sử dụng — Miễn phí, nguyên trạng \| MakerLens |
 | `/copyright/vi/` | Bản quyền — Báo cáo vi phạm \| MakerLens |
