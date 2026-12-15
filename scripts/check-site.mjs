@@ -13,7 +13,7 @@
 //   7. the IndexNow key file (<32 hex>.txt, see scripts/indexnow.mjs) is served at the root;
 //   8. page basics of the pages in site/: exactly one <h1>, a title in the family format
 //      ('... | MakerLens', og:title/twitter:title equal to it), the Privacy, Terms, Copyright and Legal
-//      pages with their anchors, each with a Vietnamese twin at <page>/vi/ (QĐ-02: suffix /vi, never a /vi/ prefix; same anchors, hreflang both ways), the /assets/privacy.html -> /privacy.html redirect in _redirects,
+//      pages with their anchors, each with a Vietnamese twin at <page>/vi/ (suffix /vi, never a /vi/ prefix; same anchors, hreflang both ways), the /assets/privacy.html -> /privacy.html redirect in _redirects,
 //      and every sitemap URL on this host resolves to a file in _site/;
 //   9. guides (site/guides/<tool>/<topic>/index.html): the URL format, a self canonical, JSON-LD that is
 //      part of /#website and points to a tool's @id, listed in the sitemap and on /guides/.
@@ -127,6 +127,7 @@ const REQUIRED = {
   'legal.html': ['does', 'use', 'not', 'you', 'rights', 'takedown'],
   'terms.html': ['accept', 'prohibited', 'as-is', 'changes', 'law'],
   'copyright.html': ['report', 'review', 'tools'],
+  'support.html': ['international', 'vietnam', 'other'],
 };
 for (const [en, ids] of Object.entries(REQUIRED)) {
   const vi = en.replace(/\.html$/, '/vi/');
@@ -145,7 +146,7 @@ for (const [en, ids] of Object.entries(REQUIRED)) {
 if (!existsSync(join(out, '_redirects')) || !/^\/assets\/privacy\.html\s+\/privacy\.html\s+301\s*$/m.test(readFileSync(join(out, '_redirects'), 'utf8'))) {
   fail('_site', '_redirects must send /assets/privacy.html to /privacy.html (301): Privacy has one home');
 }
-if (existsSync(join(out, 'vi'))) fail('_site', 'no /vi/ prefix folder: Vietnamese pages live at <page>/vi/ (QĐ-02)');
+if (existsSync(join(out, 'vi'))) fail('_site', 'no /vi/ prefix folder: Vietnamese pages live at <page>/vi/');
 const sitemap = readFileSync(join(out, 'sitemap.xml'), 'utf8');
 for (const m of sitemap.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)) {
   if (!m[1].startsWith(ORIGIN)) continue;
