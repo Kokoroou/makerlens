@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.0](https://github.com/Kokoroou/makerlens/compare/v1.1.0...v1.2.0) (2026-12-15)
+
+
+### Features
+
+* give the site's WebSite JSON-LD alternate names ([#45](https://github.com/Kokoroou/makerlens/issues/45)) ([73ee773](https://github.com/Kokoroou/makerlens/commit/73ee7736f4727a48174c3cdcca3c5f3cfdf8c6d2))
+* support page with Ko-fi and VietQR ([#47](https://github.com/Kokoroou/makerlens/issues/47)) ([d34331b](https://github.com/Kokoroou/makerlens/commit/d34331bca00e3a0e07a6900c95061c12134dbc35))
+
 ## [1.1.0](https://github.com/Kokoroou/makerlens/compare/v1.0.0...v1.1.0) (2026-12-09)
 
 
