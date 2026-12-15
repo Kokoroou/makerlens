@@ -267,7 +267,12 @@ details.q .a li::marker { color: var(--a); }
 .closing .support { margin-top: 28px; font-size: 16px; }
 .closing .support a { color: var(--night-a); text-underline-offset: 3px; }
 /* Support page: the give card (tabs, amount chips, QR, bank details, thank-you). */
-.support-head .wrap { align-items: start; }
+.page-head.support-head { padding: 40px 0; }
+.page-head.support-head .wrap { align-items: start; }
+.page-head.support-head h1 { font-size: clamp(34px, 4vw, 52px); text-wrap: balance; }
+/* The give card takes the wider column: the bank panel lays its QR beside the details. */
+@media (min-width: 1001px) { .page-head.support-head .wrap { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 48px; } }
+.give { container-type: inline-size; }
 .give { border: 2px solid var(--t); border-radius: var(--r); background: var(--s1); box-shadow: 6px 6px 0 var(--shadow); overflow: hidden; }
 .give-tabs { display: flex; border-bottom: 2px solid var(--t); }
 .give-tabs[hidden] { display: none; }
@@ -276,6 +281,7 @@ details.q .a li::marker { color: var(--a); }
 .give-tabs button:hover { color: var(--t); }
 .give-tabs button[aria-selected="true"] { background: var(--s1); color: var(--t); box-shadow: inset 0 -4px 0 var(--a-bg); }
 .give-panel { padding: 20px; scroll-margin-top: 72px; }
+.give-panel[hidden] { display: none; }
 .give-panel + .give-panel { border-top: 2px solid var(--t); }
 .give-tabs:not([hidden]) ~ .give-panel { border-top: 0; }
 .give-panel h2 { font-size: 24px; line-height: 1.2; text-wrap: balance; }
@@ -307,8 +313,16 @@ details.q .a li::marker { color: var(--a); }
 .qr-brands img { width: auto; height: 24px; }
 .give-panel .qr-who { display: grid; gap: 2px; margin: 10px 0 0; color: #0f172a; font-size: 14px; line-height: 1.3; }
 .qr-who span { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-.qr-amount { margin-top: 10px; font: 400 15px var(--mono); color: var(--t2); }
-.qr-amount b { color: var(--t); font-variant-numeric: tabular-nums; }
+.qr-box > p { margin-top: 10px; }
+/* Wide card: the QR column on the right, beside every other part of the panel (the last
+   row takes the QR's extra height, so the left column keeps its own spacing). */
+@container (min-width: 560px) {
+  .give-vn { display: grid; grid-template-columns: minmax(0, 1fr) 260px; grid-template-rows: repeat(9, auto) 1fr; column-gap: 28px; }
+  .give-vn > * { grid-column: 1; }
+  .give-vn > .qr-box { grid-column: 2; grid-row: 1 / -1; margin-top: 0; }
+  .give-vn .qr-card { padding: 12px 12px 10px; }
+  .give-vn .qr-bank { width: 130px; margin-bottom: 4px; }
+}
 .bank { margin: 16px 0 0; font-size: 16px; }
 .bank dt { margin-top: 10px; font: 400 13px var(--mono); color: var(--t2); }
 .bank dt:first-child { margin-top: 0; }
@@ -684,14 +698,13 @@ kbd { font: 700 .85em var(--mono); border: 1px solid var(--t); border-bottom-wid
   .priv-row { margin-top: 24px; }
 }
 
-/* narrow phones (< 375px): three links fit with 8px between them; Legal (Privacy on the Legal
-   page) stays reachable from the footer */
-@media (max-width: 374px) {
-  .top nav a[href$="/legal.html"]:not([aria-current]) { display: none; }
-  .top nav:has(a[href$="/legal.html"][aria-current]) a[href$="/privacy.html"] { display: none; }
+/* phones: Assets, Events, Support, plus Privacy or Legal on their own page; the others stay
+   reachable from the footer */
+@media (max-width: 640px) {
+  .top nav a[href$="/legal.html"]:not([aria-current]), .top nav a[href="/legal/vi/"]:not([aria-current]),
+  .top nav a[href$="/privacy.html"]:not([aria-current]), .top nav a[href="/privacy/vi/"]:not([aria-current]) { display: none; }
 }
-/* The Vietnamese labels (…/vi/) are longer: the same rule applies up to 400px */
-@media (max-width: 400px) {
-  :root[lang="vi"] .top nav a[href="/legal/vi/"]:not([aria-current]) { display: none; }
-  :root[lang="vi"] .top nav:has(a[href="/legal/vi/"][aria-current]) a[href="/privacy/vi/"] { display: none; }
+/* narrow phones (< 375px): on the Privacy or Legal page, Support gives way to it */
+@media (max-width: 374px) {
+  .top nav:has(a[aria-current][href*="privacy"], a[aria-current][href*="legal"]) a[href*="support"] { display: none; }
 }

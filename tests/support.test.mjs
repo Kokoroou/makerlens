@@ -20,10 +20,10 @@ test('with no amount, the code is the bank app\'s own static VietQR', () => {
   assert.equal(crc16('123456789'), '29B1'); // CRC-16/CCITT-FALSE check value
 });
 
-test('an amount and a note make a dynamic code with fields 54 and 62/08', () => {
+test('an amount and a note stay a static code (amount editable in the app), with fields 54 and 62/08', () => {
   const s = vietqr({ ...BANK, amount: 50000, note: 'Ung ho MakerLens' });
   const f = parse(s);
-  assert.equal(f['01'], '12');
+  assert.equal(f['01'], '11');
   assert.equal(f['54'], '50000');
   assert.equal(parse(f['62'])['08'], 'Ung ho MakerLens');
   assert.equal(parse(parse(f['38'])['01'])['01'], BANK.account);

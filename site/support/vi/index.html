@@ -65,7 +65,7 @@
 </svg>
 <header class="top"><div class="wrap bar">
   <a class="brand" href="/" translate="no" aria-label="Trang chủ MakerLens"><svg class="mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect class="lp" x="7" y="7" width="2" height="2"/><rect class="lp" x="9" y="9" width="2" height="2"/><rect class="lp" x="11" y="7" width="2" height="2"/></svg><span>Maker<b>Lens</b></span></a>
-  <nav aria-label="Main"><a href="/assets/">Assets</a><a href="/events/">Events</a><a href="/privacy/vi/">Riêng tư</a><a href="/legal/vi/">Pháp lý</a></nav>
+  <nav aria-label="Main"><a href="/assets/">Assets</a><a href="/events/">Events</a><a href="/privacy/vi/">Riêng tư</a><a href="/legal/vi/">Pháp lý</a><a href="/support/vi/" aria-current="page">Ủng hộ</a></nav>
   <button class="theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Giao diện tối" title="Giao diện tối"><svg class="i-sun" width="20" height="20" aria-hidden="true"><use href="#i-sun"/></svg><svg class="i-moon" width="20" height="20" aria-hidden="true"><use href="#i-moon"/></svg></button>
 </div></header>
 
@@ -79,10 +79,10 @@
   </div>
   <div class="give rise" data-give>
     <div class="give-tabs" role="tablist" aria-label="Cách ủng hộ" hidden><button type="button" role="tab" id="tab-vietnam" aria-controls="vietnam" data-default>Chuyển khoản QR</button><button type="button" role="tab" id="tab-international" aria-controls="international">Ko-fi (nước ngoài)</button></div>
-    <section class="give-panel" id="vietnam" role="tabpanel" aria-labelledby="tab-vietnam">
+    <section class="give-panel give-vn" id="vietnam" role="tabpanel" aria-labelledby="tab-vietnam">
       <h2>Chuyển khoản ngân hàng</h2>
-      <p>Chọn số tiền, rồi quét mã bằng ứng dụng ngân hàng.</p>
-      <fieldset class="amounts"><legend>Số tiền</legend><label><input type="radio" name="amount" value="20000"><span>20.000&nbsp;₫</span></label><label><input type="radio" name="amount" value="50000" checked><span>50.000&nbsp;₫</span></label><label><input type="radio" name="amount" value="100000"><span>100.000&nbsp;₫</span></label><label><input type="radio" name="amount" value="200000"><span>200.000&nbsp;₫</span></label><label><input type="radio" name="amount" value="other"><span>Số khác</span></label></fieldset>
+      <p>Chọn số tiền rồi quét mã bằng ứng dụng ngân hàng.</p>
+      <fieldset class="amounts"><legend>Số tiền</legend><label><input type="radio" name="amount" value="20000"><span>20.000&nbsp;₫</span></label><label><input type="radio" name="amount" value="50000" checked><span>50.000&nbsp;₫</span></label><label><input type="radio" name="amount" value="other"><span>Số khác</span></label></fieldset>
       <p class="other-row" data-other-row hidden><label for="amount-other">Số tiền (VND)</label><input id="amount-other" name="amount-other" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="Ví dụ 30000…" data-other></p>
       <div class="qr-box" data-qr data-bin="970407" data-account="19077917879013" data-mcc="6011" data-name="TCB" data-city="Hanoi" data-note="Ung ho MakerLens">
         <noscript><img src="/img/support-qr-vn.png" width="404" height="470" alt="Mã VietQR chuyển khoản ủng hộ MakerLens (số tiền tùy bạn)"></noscript>
@@ -92,25 +92,22 @@
           <p class="qr-brands"><img src="/img/logo-vietqr.png" width="174" height="64" alt="VietQR"><img src="/img/logo-napas247.png" width="232" height="60" alt="napas 247"></p>
           <p class="qr-who" translate="no"><b>TRUONG TUAN ANH</b><span>1907 7917 8790 13</span></p>
         </div>
-        <p class="qr-amount" aria-live="polite">Số tiền: <b data-amount-out data-any="bạn nhập trong ứng dụng"></b></p>
+        <p><button type="button" class="btn btn-s btn-block" data-save hidden>Lưu ảnh mã QR</button></p>
       </div>
-      <p><button type="button" class="btn btn-s btn-block" data-save hidden>Lưu ảnh mã QR</button></p>
       <dl class="bank">
-        <dt>Ngân hàng</dt><dd translate="no">Techcombank</dd>
-        <dt>Chủ tài khoản</dt><dd translate="no">TRUONG TUAN ANH</dd>
         <dt>Số tài khoản</dt><dd><span class="num" translate="no">1907 7917 8790 13</span><button type="button" class="copy" data-copy="19077917879013" data-done="Đã sao chép số tài khoản." hidden>Sao chép</button></dd>
         <dt>Nội dung</dt><dd><span translate="no">Ung ho MakerLens</span><button type="button" class="copy" data-copy="Ung ho MakerLens" data-done="Đã sao chép nội dung chuyển khoản." hidden>Sao chép</button></dd>
       </dl>
       <p class="copy-status" role="status" data-status></p>
       <p><button type="button" class="btn btn-p btn-block" data-thanks aria-controls="thanks-vi" aria-expanded="false" hidden>Tôi đã chuyển khoản</button></p>
       <div class="thanks" id="thanks-vi" tabindex="-1" hidden><svg aria-hidden="true"><use href="#i-check"/></svg><p><strong>Cảm ơn bạn rất nhiều!</strong> Bạn đang giúp MakerLens luôn miễn phí cho mọi người.</p></div>
-      <p class="give-note">Đang dùng điện thoại? Lưu ảnh mã QR rồi chọn ảnh đó trong ứng dụng ngân hàng, hoặc sao chép số tài khoản. Tiền đi thẳng tới tài khoản của người duy trì; người duy trì thấy những gì ngân hàng hiển thị, thường là tên của bạn và nội dung chuyển khoản.</p>
+      <p class="give-note">Trên điện thoại, lưu ảnh mã QR rồi mở ảnh trong ứng dụng ngân hàng.</p>
     </section>
     <section class="give-panel" id="international" role="tabpanel" aria-labelledby="tab-international">
       <h2>Ủng hộ qua Ko-fi</h2>
       <p>Chọn số tiền trên trang MakerLens ở Ko-fi, dành cho người ở nước ngoài.</p>
       <p><a class="btn btn-p btn-block" href="https://ko-fi.com/makerlens" rel="noopener">Ủng hộ trên Ko-fi <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-      <p class="give-note">Mở ko-fi.com. Ko-fi xử lý thanh toán theo điều khoản của họ: MakerLens không bao giờ thấy thông tin thẻ của bạn, người duy trì thấy tên và lời nhắn mà Ko-fi hiển thị.</p>
+      <p class="give-note">Ko-fi xử lý thanh toán: MakerLens không thấy thông tin thẻ của bạn.</p>
     </section>
   </div>
 </div></section>

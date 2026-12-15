@@ -59,7 +59,7 @@
 </svg>
 <header class="top"><div class="wrap bar">
   <a class="brand" href="/" translate="no" aria-label="MakerLens home"><svg class="mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect class="lp" x="7" y="7" width="2" height="2"/><rect class="lp" x="9" y="9" width="2" height="2"/><rect class="lp" x="11" y="7" width="2" height="2"/></svg><span>Maker<b>Lens</b></span></a>
-  <nav aria-label="Main"><a href="/assets/">Assets</a><a href="/events/">Events</a><a href="/privacy.html">Privacy</a><a href="/legal.html">Legal</a></nav>
+  <nav aria-label="Main"><a href="/assets/">Assets</a><a href="/events/">Events</a><a href="/privacy.html">Privacy</a><a href="/legal.html">Legal</a><a href="/support.html" aria-current="page">Support</a></nav>
   <button class="theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="i-sun" width="20" height="20" aria-hidden="true"><use href="#i-sun"/></svg><svg class="i-moon" width="20" height="20" aria-hidden="true"><use href="#i-moon"/></svg></button>
 </div></header>
 
@@ -77,12 +77,12 @@
       <h2>Tip on Ko-fi</h2>
       <p>Choose an amount on the MakerLens page at Ko-fi.</p>
       <p><a class="btn btn-p btn-block" href="https://ko-fi.com/makerlens" rel="noopener">Support on Ko-fi <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-      <p class="give-note">Opens ko-fi.com. Ko-fi handles the payment under its own terms: MakerLens never sees your card details, and the maintainer sees the name and message that Ko-fi shows.</p>
+      <p class="give-note">Ko-fi handles the payment: MakerLens never sees your card.</p>
     </section>
-    <section class="give-panel" id="vietnam" role="tabpanel" aria-labelledby="tab-vietnam">
+    <section class="give-panel give-vn" id="vietnam" role="tabpanel" aria-labelledby="tab-vietnam">
       <h2>Bank transfer in Vietnam</h2>
-      <p>Pick an amount, then scan the code with your banking app.</p>
-      <fieldset class="amounts"><legend>Amount</legend><label><input type="radio" name="amount" value="20000"><span>₫20,000</span></label><label><input type="radio" name="amount" value="50000" checked><span>₫50,000</span></label><label><input type="radio" name="amount" value="100000"><span>₫100,000</span></label><label><input type="radio" name="amount" value="200000"><span>₫200,000</span></label><label><input type="radio" name="amount" value="other"><span>Other</span></label></fieldset>
+      <p>Pick an amount and scan the code with your banking app.</p>
+      <fieldset class="amounts"><legend>Amount</legend><label><input type="radio" name="amount" value="20000"><span>₫20,000</span></label><label><input type="radio" name="amount" value="50000" checked><span>₫50,000</span></label><label><input type="radio" name="amount" value="other"><span>Other</span></label></fieldset>
       <p class="other-row" data-other-row hidden><label for="amount-other">Amount in VND</label><input id="amount-other" name="amount-other" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="e.g. 30000…" data-other></p>
       <div class="qr-box" data-qr data-bin="970407" data-account="19077917879013" data-mcc="6011" data-name="TCB" data-city="Hanoi" data-note="Ung ho MakerLens">
         <noscript><img src="/img/support-qr-vn.png" width="404" height="470" alt="VietQR code for a bank transfer to MakerLens (any amount)"></noscript>
@@ -92,19 +92,16 @@
           <p class="qr-brands"><img src="/img/logo-vietqr.png" width="174" height="64" alt="VietQR"><img src="/img/logo-napas247.png" width="232" height="60" alt="napas 247"></p>
           <p class="qr-who" translate="no"><b>TRUONG TUAN ANH</b><span>1907 7917 8790 13</span></p>
         </div>
-        <p class="qr-amount" aria-live="polite">Amount: <b data-amount-out data-any="you choose in the app"></b></p>
+        <p><button type="button" class="btn btn-s btn-block" data-save hidden>Save QR Image</button></p>
       </div>
-      <p><button type="button" class="btn btn-s btn-block" data-save hidden>Save QR Image</button></p>
       <dl class="bank">
-        <dt>Bank</dt><dd translate="no">Techcombank</dd>
-        <dt>Account name</dt><dd translate="no">TRUONG TUAN ANH</dd>
         <dt>Account number</dt><dd><span class="num" translate="no">1907 7917 8790 13</span><button type="button" class="copy" data-copy="19077917879013" data-done="Account number copied." hidden>Copy</button></dd>
         <dt>Transfer note</dt><dd><span translate="no">Ung ho MakerLens</span><button type="button" class="copy" data-copy="Ung ho MakerLens" data-done="Transfer note copied." hidden>Copy</button></dd>
       </dl>
       <p class="copy-status" role="status" data-status></p>
       <p><button type="button" class="btn btn-p btn-block" data-thanks aria-controls="thanks-en" aria-expanded="false" hidden>I've Sent It</button></p>
       <div class="thanks" id="thanks-en" tabindex="-1" hidden><svg aria-hidden="true"><use href="#i-check"/></svg><p><strong>Thank you so much!</strong> You are helping keep MakerLens free for everyone.</p></div>
-      <p class="give-note">On a phone, save the image and open it from your banking app, or copy the account number. The transfer goes straight to the maintainer’s account; the maintainer sees what the bank shows, usually your name and the note.</p>
+      <p class="give-note">On a phone, save the QR image and open it in your banking app.</p>
     </section>
   </div>
 </div></section>
